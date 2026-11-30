@@ -259,12 +259,12 @@ async function card(){
   // header
   c.fillStyle='#f3ecda';c.font='700 56px '+K;c.fillText('مزاد نادي سباقات الخيل 2026',W-70,120);
   c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day===1?'اليوم الأول · 29 نوفمبر 2026':day===2?'اليوم الثاني · 30 نوفمبر 2026':'اليومان الأول والثاني · 29–30 نوفمبر 2026',W-70,172);
+  {const px=70,py=78,ph=46,pw=192;c.save();rr(c,px,py,pw,ph,23);
+   c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
+   c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
   // total panel
   c.fillStyle='#18523b';rr(c,70,210,W-140,250,22);c.fill();
   c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('إجمالي المبيعات المؤكدة',W-110,265);
-  {const px=110,py=232,ph=46,pw=192;c.save();rr(c,px,py,pw,ph,23);
-   c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
-   c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
   c.fillStyle='#c9a04a';c.font='700 96px '+P;c.fillText(fmt(tot)+' ريال',W-110,370);
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
   const k=[[sold.length,'صفقة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط السعر'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
@@ -281,7 +281,7 @@ async function card(){
   if(!top.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,600)}
   const yb=600+5*92+10;
   c.fillStyle='#f3ecda';c.font='700 28px '+P;c.fillText('من هم أكثر المشترين والبائعين؟',W-70,yb);
-  c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('التفاصيل الكاملة في التقرير التفاعلي — الرابط في حساب \u2066@xfahadzx\u2069',W-70,yb+42,W-140);
+  c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('التفاصيل الكاملة في التقرير التفاعلي — الرابط في حساب \u200E@xfahadzx\u200E',W-70,yb+42,W-140);
   // credit band
   c.fillStyle='#c9a04a';c.fillRect(0,H-170,W,170);
   const ax=W-70-100,ay=H-135;c.save();c.beginPath();c.arc(ax+50,ay+50,50,0,Math.PI*2);c.clip();try{c.drawImage(AV,ax,ay,100,100)}catch(e){}c.restore();
