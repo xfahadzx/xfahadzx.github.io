@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="نتائج مزاد نادي سباقات الخيل 2026: الصفقات، الأسعار، المشترين والبائعين، ونسب الجياد. جمع النتائج وتصديرها بواسطة فهد الحريري @xfahadzx">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xfahadzx.github.io/mazad2026/">
+<meta property="og:title" content="نتائج مزاد نادي سباقات الخيل 2026">
+<meta property="og:description" content="الصفقات والأسعار وأكثر المشترين والبائعين ونسب الجياد — بواسطة @xfahadzx">
+<meta property="og:image" content="https://xfahadzx.github.io/mazad2026/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xfahadzx"><meta name="twitter:creator" content="@xfahadzx">
+<meta name="twitter:title" content="نتائج مزاد نادي سباقات الخيل 2026">
+<meta name="twitter:description" content="الصفقات والأسعار وأكثر المشترين والبائعين ونسب الجياد — بواسطة @xfahadzx">
+<meta name="twitter:image" content="https://xfahadzx.github.io/mazad2026/og.png">
+<link rel="icon" href="avatar.jpg">
+<title>نتائج مزاد نادي سباقات الخيل 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sober auction results sheet, the kind printed at the ring after each session.
+   IDEA: the auctioneer's results board — lot, hammer price, buyer — beside the sale catalogue.
+   PICTURE: a deep-green board with the session's total and a ranked strip of sold lots.
+   COLOUR and TYPE: racing green, sand paper, one gold accent; IBM Plex Sans Arabic throughout.
+   LAYOUT: board band full width, then day tabs, filters and the full lot list with expandable pedigree. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe4,#0d1512);--paper:light-dark(#fffdf8,#14201b);--ink:light-dark(#17221d,#ece6d8);
+--line:light-dark(#e2d9c6,#24342c);--green:#0f3b2a;--green2:#18523b;
+--gold:#c9a04a;--ok:light-dark(#1b7f3a,#5fcf86);--no:light-dark(#b3261e,#f08a80);--wait:light-dark(#8a6d00,#e3c35a)}
+:root{--mute:light-dark(#5d6a62,#9faea5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+.board{background:var(--green);color:#f3ecda;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.board h1{font-size:clamp(28px,4.2vw,46px)}
+.board p.sub{color:#c9d6cc;margin:.4em 0 0;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:28px;align-items:start}
+.big{background:var(--green2);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.big .lab{color:#c9d6cc;font-size:14px}
+.big .val{font:700 clamp(34px,6vw,58px)/1 "IBM Plex Sans Arabic",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border-top:1px solid #3d6b55;padding-top:8px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:#c9d6cc}
+.top h2{font-size:18px;margin-bottom:10px;color:#f3ecda}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #2a5a44;font-size:14px}
+.bar .n{font-weight:700;color:var(--gold)}.bar .t{display:flex;flex-direction:column}.bar .t small{color:#c9d6cc}
+.bar .track{grid-column:1/-1;height:6px;background:#244d3a;border-radius:3px;overflow:hidden}.bar .track i{display:block;height:100%;background:var(--gold)}
+.bar .pr{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.empty{color:#c9d6cc;font-size:14px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{all:unset;cursor:pointer;padding:10px 14px;min-height:24px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--green);color:#f3ecda}
+.seg button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+select,input{font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
+input{flex:1 1 220px}
+.count{color:var(--mute);font-size:14px;margin-inline-start:auto}
+.list{display:flex;flex-direction:column;gap:8px}
+.lot{background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.lot summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.4em minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.3fr) 9.5em;gap:12px;align-items:center;padding:12px 16px}
+.lot summary::-webkit-details-marker{display:none}
+.lot summary:focus-visible{outline:2px solid var(--gold)}
+.num{font:700 22px/1 "IBM Plex Sans Arabic";color:var(--green2)}:root[data-theme=dark] .num{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:var(--gold)}}
+.who{display:flex;flex-direction:column}.who small,.cell small{color:var(--mute);font-size:13px}
+.cell{display:flex;flex-direction:column;font-size:14px}
+.res{text-align:start;display:flex;flex-direction:column;align-items:flex-start}
+.tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--no)}.tag.wait{color:var(--wait)}
+.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:3px}
+.body{padding:4px 16px 16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}dt{color:var(--mute)}dd{margin:0}
+.sum p{margin:10px 0 0;font-size:14.5px;line-height:1.75}.sum p b{color:var(--green2)}
+:root[data-theme=dark] .sum p b{color:var(--gold)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.credit{display:flex;align-items:center;gap:12px;margin-top:22px;color:#e9e1cc;font-size:15px}
+.credit img,.mark img,.foot img{border-radius:50%;object-fit:cover;flex:none}
+.credit img{width:44px;height:44px;border:2px solid var(--gold)}
+.credit a{color:var(--gold);font-weight:700;text-decoration:none}.credit a:hover{text-decoration:underline}
+.big{position:relative}
+.labrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mark{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:0;border-radius:999px;font-size:13px;font-weight:700;color:#c9d6cc;direction:ltr;background:transparent}
+.mark img{width:26px;height:26px}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.follow p{margin:0;flex:1 1 280px}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;box-sizing:border-box}
+.btn.g{background:var(--green);color:#f3ecda}.btn.o{border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.share{margin-top:12px;display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;color:var(--green2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+:root[data-theme=dark] .share{color:var(--gold)}
+.toast{font-size:14px;color:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);border-radius:14px;padding:16px;max-width:520px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.mbox img{width:100%;height:auto;border-radius:8px;display:block}
+.mact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mhint{margin:0;font-size:13px;color:var(--mute)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 26px}
+.rk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rk h2,.lh{font-size:22px;margin:0 0 10px}.lh{margin-top:8px}
+.rr{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rr:last-child{border-bottom:0}.rr .i{color:var(--mute);font-weight:700}.rr small{display:block;color:var(--mute);font-size:13px}
+.rr .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
+.tip{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--green2);border-radius:12px;padding:18px;margin:0 0 26px}
+.tip h2{font-size:22px;margin:0 0 6px}.tip p{margin:0 0 14px;color:var(--mute);max-width:70ch}
+.tform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
+.tform .w{grid-column:1/-1}.tform input,.tform select{width:100%;flex:none}
+.tact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ask{all:unset;cursor:pointer;margin-top:12px;margin-inline-start:8px;display:inline-flex;font-size:14px;font-weight:700;color:var(--wait);border:1px dashed currentColor;border-radius:999px;padding:8px 14px}
+.after{margin-top:32px}
+.foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 16px 40px;color:var(--mute);font-size:14px}
+.foot img{width:32px;height:32px}.foot a{color:inherit;font-weight:700}
+
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.lot summary{grid-template-columns:3em minmax(0,1fr) auto}.lot summary .cell{display:none}.body{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.bar .track i{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<section class="board"><div class="wrap">
+  <h1 id="title">نتائج مزاد نادي سباقات الخيل 2026</h1>
+  <p class="credit"><img src="avatar.jpg" alt="فهد الحريري"><span>جمع النتائج وتصديرها بواسطة <a href="https://x.com/XfahadzX">فهد الحريري ‎@xfahadzx</a></span></p>
+  <p class="sub">مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي هذا الإصدار اليوم الأول (29 نوفمبر، الأرقام 1–84) واليوم الثاني (30 نوفمبر، الأرقام 85–168).</p>
+  <div class="grid">
+    <div class="big" id="totals">
+      <div><div class="labrow"><span class="lab" id="totLab">إجمالي المبيعات المؤكدة</span><span class="mark"><img src="avatar.jpg" alt="">@xfahadzx</span></div><div class="val" id="tot">—</div></div>
+      <div class="kpis">
+        <div class="kpi"><b id="kSold">—</b><span>مباع</span></div>
+        <div class="kpi"><b id="kAvg">—</b><span>متوسط السعر (ريال)</span></div>
+        <div class="kpi"><b id="kTop">—</b><span>أعلى سعر (ريال)</span></div>
+        <div class="kpi"><b id="kWait">—</b><span>بانتظار التحقق</span></div>
+      </div>
+    </div>
+    <div class="top" id="topSales"><h2>أعلى الصفقات</h2><div id="bars"></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="follow" id="follow"><p>يُحدَّث هذا التقرير بعد كل يوم مزاد حتى 6 ديسمبر، ويُعلَن التحديث أولاً على حسابي في X.</p>
+    <a class="btn g" href="https://x.com/intent/follow?screen_name=xfahadzx">تابع ‎@xfahadzx</a>
+    <button class="btn o" id="copy" type="button">صورة ملخص اليوم</button><span class="toast" id="toast" role="status"></span></div>
+  <div class="note" id="status"><b>حالة البيانات:</b> المصادر: بيانات الجياد الـ168 من كتاب المزاد، ونتائج البيع من تغريدات مزاد أبو عبيد في X (<b id="nConf">—</b> صفقة). المزاد لا ينشر تغريدة لكل صفقة: أعلن أن إجمالي اليوم الأول تجاوز <b>6,195,000 ريال</b>، بينما مجموع الصفقات المنشورة لذلك اليوم 5,025,000 ريال. الجياد «بانتظار التحقق» إما بيعت بمبالغ لم تُنشر (غالباً أقل من 100 ألف) أو لم تُبع. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
+  <h2 class="lh" id="lots">الجياد المعروضة</h2>
+  <div class="tools" role="group" aria-label="تصفية">
+    <div class="seg" id="days"><button data-d="0" aria-pressed="true">اليومان</button><button data-d="1" aria-pressed="false">29 نوفمبر</button><button data-d="2" aria-pressed="false">30 نوفمبر</button></div>
+    <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option></select>
+    <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option></select>
+    <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
+    <input id="q" type="search" placeholder="ابحث برقم، فحل، أم، بائع أو مشتري">
+    <span class="count" id="count"></span>
+  </div>
+    <div class="list" id="list"></div>
+  <div class="after"><section class="ranks" id="ranks"><div class="rk"><h2>أكثر المشترين</h2><div id="rkB"></div></div><div class="rk"><h2>أكثر البائعين</h2><div id="rkS"></div></div></section>
+  <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها، وتُضاف للتقرير بعد أن أتحقق منها بنفسي، مع ذكر اسمك إن رغبت.</p></div>
+  <form id="tf" class="tform" novalidate>
+    <label>رقم الجواد<input id="t_n" inputmode="numeric" required placeholder="مثال: 47"></label>
+    <label>الحالة<select id="t_s"><option>تم البيع</option><option>لم يتم البيع</option><option>منسحب</option></select></label>
+    <label>المبلغ (ريال)<input id="t_p" inputmode="numeric" placeholder="مثال: 85000"></label>
+    <label>المشتري<input id="t_b" placeholder="اسم المشتري"></label>
+    <label class="w">المصدر أو الدليل<input id="t_e" placeholder="رابط تغريدة، مقطع البث مع الدقيقة، أو كيف عرفت"></label>
+    <label>حسابك (اختياري)<input id="t_h" placeholder="@اسمك"></label>
+    <div class="tact w"><a class="btn g" id="t_dm" href="https://x.com/messages/compose?recipient_id=196309348">أرسل برسالة خاصة</a><a class="btn o" id="t_tw" href="https://x.com/intent/post?text=%40xfahadzx">أرسل كتغريدة تذكرني</a><span class="toast" id="t_msg" role="status"></span></div>
+  </form></section></div>
+</div></section>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mhead"><b id="mt">صورة الملخص</b><button class="btn o" id="mclose" type="button" aria-label="إغلاق">إغلاق</button></div>
+  <img id="mimg" alt="صورة ملخص المزاد">
+  <div class="mact"><button class="btn g" id="mshare" type="button" hidden>شارك الصورة</button><a class="btn o" id="mdl" download="mazad-2026.png" href="#">تحميل الصورة</a><button class="btn o" id="mcopy" type="button">نسخ الصورة</button><span class="toast" id="mtoast" role="status"></span></div>
+  <p class="mhint">في الجوال: «شارك الصورة» يفتح X وواتساب وغيرها مباشرة. ويمكنك أيضاً الضغط مطولاً على الصورة لحفظها.</p>
+</div></div>
+<footer class="foot"><img src="avatar.jpg" alt=""><span>فهد الحريري · <a href="https://x.com/XfahadzX">‎@xfahadzx</a></span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
+const cls=st=>st==='تم البيع'?'ok':st==='لم يتم البيع'?'no':'wait';
+let D=[],day=0;
+try{const v=localStorage.getItem('hr-day');if(v)day=+v}catch(e){}
+function ranks(rows){
+  const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
+  const agg=k=>{const m={};sold.forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c).slice(0,8)};
+  const html=L=>L.length?L.map(([n,v],i)=>`<div class="rr"><span class="i">${i+1}</span><span>${esc(n)}<small>${v.c} ${v.c===1?'جواد':v.c===2?'جوادان':'جياد'} · الأرقام: ${v.l.join('، ')}</small></span><span class="v">${fmt(v.t)} ريال</span></div>`).join(''):'<p class="empty" style="color:var(--mute)">لا توجد صفقات مؤكدة بعد.</p>';
+  $('rkB').innerHTML=html(agg('b'));$('rkS').innerHTML=html(agg('sel'));
+}
+function board(rows){
+  ranks(rows);
+  const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
+  const tot=sold.reduce((a,r)=>a+r.p,0);
+  $('tot').textContent=fmt(tot)+' ريال';
+  $('totLab').textContent='إجمالي المبيعات المؤكدة'+(day?(day===1?' · 29 نوفمبر':' · 30 نوفمبر'):'');
+  $('kSold').textContent=sold.length;
+  $('kAvg').textContent=sold.length?fmt(Math.round(tot/sold.length)):'—';
+  $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
+  $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
+  const top=[...sold].sort((a,b)=>b.p-a.p).slice(0,6),mx=top[0]?.p||1;
+  $('bars').innerHTML=top.length?top.map(r=>`<div class="bar"><span class="n">${r.n}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b)}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`).join(''):'<p class="empty">لا توجد صفقات مؤكدة لهذا اليوم بعد.</p>';
+}
+const URL0='https://xfahadzx.github.io/mazad2026/';
+const dayTxt=d=>d===1?'اليوم الأول':'اليوم الثاني';
+function shareUrl(r){
+  const who=r.sx+' رقم '+r.n+' '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'');
+  const t=r.st==='تم البيع'&&r.p?`${who} بيع بـ${fmt(r.p)} ريال في مزاد نادي سباقات الخيل 2026`:`${who} في مزاد نادي سباقات الخيل 2026`;
+  return 'https://x.com/intent/post?text='+encodeURIComponent(t+'\nالنتائج الكاملة: '+URL0+'\nعبر @xfahadzx');
+}
+function lot(r){
+  const parts=r.sm.split('\n').map(l=>{const i=l.indexOf(':');return `<p><b>${esc(l.slice(0,i))}:</b>${esc(l.slice(i+1))}</p>`}).join('');
+  return `<details class="lot" id="lot-${r.n}"><summary>
+  <span class="num">${r.n}</span>
+  <span class="who"><span>${esc(r.sx)}${r.nm!=='غير مسمّى'?' · '+esc(r.nm):''}</span><small>${esc(r.s)} × ${esc(r.m)}</small></span>
+  <span class="cell">${esc(r.o)}<small>${esc(r.c)}</small></span>
+  <span class="cell">${esc(r.sel)}<small>البائع</small></span>
+  <span class="res"><span class="tag ${cls(r.st)}">${esc(r.st)}</span>${r.p?`<span class="price">${fmt(r.p)} ريال</span>`:''}</span>
+  </summary><div class="body"><dl>
+  <dt>الأب</dt><dd>${esc(r.s)}<br><span class="ltr">${esc(r.se)}</span></dd>
+  <dt>الأم</dt><dd>${esc(r.m)}<br><span class="ltr">${esc(r.me)}</span></dd>
+  <dt>الولادة</dt><dd><span class="ltr">${esc(r.dob)}</span> · ${esc(r.c)}</dd>
+  <dt>المنشأ</dt><dd>${esc(r.o)}<br><small>${esc(r.ob)}</small></dd>
+  <dt>البائع</dt><dd>${esc(r.sel)}</dd>
+  <dt>المشتري</dt><dd>${esc(r.b||'—')}</dd>
+  <dt>المصدر</dt><dd>${esc(r.src||'لم تُجمع بعد')}</dd>
+  </dl><div class="sum">${parts}<a class="share" href="${shareUrl(r)}">شارك هذا الجواد على X</a>${r.st==='بانتظار التحقق'?`<button class="ask" type="button" data-ask="${r.n}">عندك تأكيد لهذا الجواد؟</button>`:''}</div></div></details>`;
+}
+function render(){
+  const q=$('q').value.trim(),fs=$('fs').value,fo=$('fo').value;
+  const byDay=D.filter(r=>!day||r.d===day);
+  board(byDay);
+  let rows=byDay.filter(r=>(!fs||r.st===fs)&&(!fo||r.o===fo)&&(!q||[r.n,r.s,r.m,r.se,r.me,r.sel,r.b,r.nm].join(' ').toLowerCase().includes(q.toLowerCase())));
+  if($('sort').value==='p')rows=[...rows].sort((a,b)=>(b.p||0)-(a.p||0)||a.n-b.n);
+  $('list').innerHTML=rows.map(lot).join('')||'<p class="note">لا نتائج مطابقة.</p>';
+  $('count').textContent=rows.length+' جواد';
+  document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
+}
+let dl=null;
+
+const AV=new Image();AV.src='avatar.jpg';
+let lastBlob=null,lastName='';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+async function card(){
+  try{await Promise.all(['700 64px "IBM Plex Sans Arabic"','400 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)))}catch(e){}
+  if(!AV.complete)await new Promise(r=>{AV.onload=AV.onerror=r});
+  const rows=D.filter(r=>!day||r.d===day),sold=rows.filter(r=>r.st==='تم البيع'&&r.p),tot=sold.reduce((a,r)=>a+r.p,0);
+  const top=[...sold].sort((a,b)=>b.p-a.p).slice(0,5);
+  const buyers={};sold.forEach(r=>buyers[r.b]=(buyers[r.b]||0)+1);
+  const tb=Object.entries(buyers).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.direction='rtl';c.textAlign='right';c.textBaseline='alphabetic';
+  const P='"IBM Plex Sans Arabic",Tahoma,sans-serif',K='"IBM Plex Sans Arabic",sans-serif';
+  c.fillStyle='#0f3b2a';c.fillRect(0,0,W,H);
+  c.direction='rtl';c.textAlign='right';
+  // header
+  c.fillStyle='#f3ecda';c.font='700 56px '+K;c.fillText('مزاد نادي سباقات الخيل 2026',W-70,120);
+  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day===1?'اليوم الأول · 29 نوفمبر 2026':day===2?'اليوم الثاني · 30 نوفمبر 2026':'اليومان الأول والثاني · 29–30 نوفمبر 2026',W-70,172);
+  // total panel
+  c.fillStyle='#18523b';rr(c,70,210,W-140,250,22);c.fill();
+  c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('إجمالي المبيعات المؤكدة',W-110,265);
+  {const px=110,py=232,ph=46,pw=192;c.save();rr(c,px,py,pw,ph,23);
+   c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
+   c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
+  c.fillStyle='#c9a04a';c.font='700 96px '+P;c.fillText(fmt(tot)+' ريال',W-110,370);
+  c.fillStyle='#f3ecda';c.font='700 30px '+P;
+  const k=[[sold.length,'صفقة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط السعر'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
+  k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
+  // top list
+  c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530);
+  top.forEach((r,i)=>{const y=600+i*92;
+    c.fillStyle='rgba(255,255,255,.08)';c.fillRect(70,y+28,W-140,2);
+    c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(String(r.n),W-70,y);
+    c.fillStyle='#f3ecda';c.font='700 30px '+P;c.fillText(r.sx+' · '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,''),W-170,y-8);
+    c.fillStyle='#c9d6cc';c.font='400 23px '+P;c.fillText('المشتري: '+r.b,W-170,y+20);
+    c.textAlign='left';c.direction='ltr';c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(fmt(r.p),70,y);c.direction='rtl';c.textAlign='right';
+  });
+  if(!top.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,600)}
+  const yb=600+5*92+10;
+  c.fillStyle='#f3ecda';c.font='700 28px '+P;c.fillText('من هم أكثر المشترين والبائعين؟',W-70,yb);
+  c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('التفاصيل الكاملة في التقرير التفاعلي — الرابط في حساب \u2066@xfahadzx\u2069',W-70,yb+42,W-140);
+  // credit band
+  c.fillStyle='#c9a04a';c.fillRect(0,H-170,W,170);
+  const ax=W-70-100,ay=H-135;c.save();c.beginPath();c.arc(ax+50,ay+50,50,0,Math.PI*2);c.clip();try{c.drawImage(AV,ax,ay,100,100)}catch(e){}c.restore();
+  c.strokeStyle='#0f3b2a';c.lineWidth=4;c.beginPath();c.arc(ax+50,ay+50,50,0,Math.PI*2);c.stroke();
+  c.fillStyle='#0f3b2a';c.font='400 26px '+P;c.fillText('جمع النتائج وتصديرها بواسطة',ax-24,H-105);
+  c.font='700 40px '+P;c.fillText('فهد الحريري',ax-24,H-55);
+  c.textAlign='left';c.direction='ltr';c.font='700 40px '+P;c.fillText('@xfahadzx',70,H-55);c.font='400 22px '+P;c.fillText('x.com/XfahadzX',70,H-105);
+  lastName='mazad-2026-'+(day?('day'+day):'all')+'.png';
+  return new Promise(res=>cv.toBlob(b=>{lastBlob=b;res(URL.createObjectURL(b))},'image/png'));
+}
+$('copy').addEventListener('click',async()=>{const u=await card();$('mimg').src=u;$('mdl').href=u;$('mdl').download=lastName;try{$('mshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/png'})]}))}catch(e){$('mshare').hidden=true}$('mtoast').textContent='';$('modal').hidden=false;$('mclose').focus()});
+$('mclose').addEventListener('click',()=>{$('modal').hidden=true});
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
+$('mshare').addEventListener('click',async()=>{if(!lastBlob)return;const f=new File([lastBlob],lastName,{type:'image/png'});try{await navigator.share({files:[f],text:'نتائج مزاد نادي سباقات الخيل 2026 عبر @xfahadzx\n'+URL0});$('mtoast').textContent=''}catch(e){if(e&&e.name!=='AbortError')$('mtoast').textContent='تعذرت المشاركة، استخدم التحميل'}});
+$('mcopy').addEventListener('click',async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':lastBlob})]);$('mtoast').textContent='نُسخت الصورة'}catch(e){$('mtoast').textContent='النسخ غير مدعوم هنا، احفظ الصورة بدلاً منه'}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;$('t_n').value=b.dataset.ask;tipLinks();$('tip').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('t_p').focus(),400)});
+function tipText(){
+  const n=$('t_n').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const r=D.find(x=>String(x.n)===n);
+  if(!r)return null;
+  const p=$('t_p').value.trim(),b=$('t_b').value.trim(),ev=$('t_e').value.trim(),h=$('t_h').value.trim(),st=$('t_s').value;
+  const L=['تأكيد صفقة — مزاد نادي سباقات الخيل 2026','الجواد رقم '+n+' ('+r.sx+'، '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'')+')','الحالة: '+st];
+  if(p)L.push('المبلغ: '+p+' ريال');if(b)L.push('المشتري: '+b);if(ev)L.push('المصدر: '+ev);if(h)L.push('من: '+h);
+  return L.join('\n');
+}
+function tipLinks(){const t=tipText();
+  $('t_dm').href='https://x.com/messages/compose?recipient_id=196309348'+(t?'&text='+encodeURIComponent(t):'');
+  $('t_tw').href='https://x.com/intent/post?text='+encodeURIComponent('@xfahadzx\n'+(t||''));}
+$('tf').addEventListener('input',tipLinks);$('tf').addEventListener('change',tipLinks);
+$('tf').addEventListener('submit',e=>e.preventDefault());
+['t_dm','t_tw'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='اكتب رقم جواد صحيح من 1 إلى 168';$('t_n').focus()}else $('t_msg').textContent='أرسل رسالتك من X بعد أن تُفتح. شكراً لك!'}));
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;try{localStorage.setItem('hr-day',day)}catch(e){}render()});
+['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{D=cat.map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
+}
+</script>
+</body>
+</html>
