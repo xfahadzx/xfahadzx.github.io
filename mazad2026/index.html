@@ -190,7 +190,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
 const cls=st=>st==='تم البيع'?'ok':(st==='لم يتم البيع'||st==='منسحب')?'no':'wait';
 let D=[],day=0;
-try{const v=localStorage.getItem('hr-day');if(v)day=+v}catch(e){}
+
 function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
 function ranks(rows){
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
@@ -328,7 +328,7 @@ function tipLinks(){const t=tipText();
 $('tf').addEventListener('input',tipLinks);$('tf').addEventListener('change',tipLinks);
 $('tf').addEventListener('submit',e=>e.preventDefault());
 ['t_dm'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='أكمل الحقول الإلزامية: رقم جواد صحيح (1–'+D.length+')، الاسم، رقم الجوال، ووصف الإثبات';$('t_n').focus()}else $('t_msg').textContent='بعد فتح الرسالة في X أرفق صورة الإثبات ثم أرسلها. شكراً لك!'}));
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;try{localStorage.setItem('hr-day',day)}catch(e){}render()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
 Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
