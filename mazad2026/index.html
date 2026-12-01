@@ -113,6 +113,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 .tform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
 .tform label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
 .tform .w{grid-column:1/-1}.tform input,.tform select{width:100%;flex:none}
+.req{margin:0;font-size:13px;color:var(--mute)}
 .tact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ask{all:unset;cursor:pointer;margin-top:12px;margin-inline-start:8px;display:inline-flex;font-size:14px;font-weight:700;color:var(--wait);border:1px dashed currentColor;border-radius:999px;padding:8px 14px}
 .after{margin-top:32px}
@@ -160,15 +161,18 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   </div>
     <div class="list" id="list"></div>
   <div class="after"><section class="ranks" id="ranks"><div class="rk"><h2>أكثر المشترين</h2><div id="rkB"></div></div><div class="rk"><h2>أكثر البائعين</h2><div id="rkS"></div></div></section>
-  <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها، وتُضاف للتقرير بعد أن أتحقق منها بنفسي، مع ذكر اسمك إن رغبت.</p></div>
+  <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها برسالة خاصة مع إثبات، وتُضاف للتقرير بعد التحقق منها.</p></div>
   <form id="tf" class="tform" novalidate>
     <label>رقم الجواد<input id="t_n" inputmode="numeric" required placeholder="مثال: 47"></label>
     <label>الحالة<select id="t_s"><option>تم البيع</option><option>لم يتم البيع</option><option>منسحب</option></select></label>
     <label>المبلغ (ريال)<input id="t_p" inputmode="numeric" placeholder="مثال: 85000"></label>
     <label>المشتري<input id="t_b" placeholder="اسم المشتري"></label>
-    <label class="w">المصدر أو الدليل<input id="t_e" placeholder="رابط تغريدة، مقطع البث مع الدقيقة، أو كيف عرفت"></label>
-    <label>حسابك (اختياري)<input id="t_h" placeholder="@اسمك"></label>
-    <div class="tact w"><a class="btn g" id="t_dm" href="https://x.com/messages/compose?recipient_id=196309348">أرسل برسالة خاصة</a><a class="btn o" id="t_tw" href="https://x.com/intent/post?text=%40xfahadzx">أرسل كتغريدة تذكرني</a><span class="toast" id="t_msg" role="status"></span></div>
+    <label class="w">وصف الإثبات *<input id="t_e" required placeholder="مثال: لقطة من البث — LOT 88 — 35,000 SR"></label>
+    <label>الاسم *<input id="t_nm" required autocomplete="name" placeholder="الاسم الكامل"></label>
+    <label>رقم الجوال *<input id="t_ph" required inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+    <label>حسابك في X (اختياري)<input id="t_h" placeholder="@اسمك"></label>
+    <p class="w req">* الإثبات إلزامي: بعد فتح الرسالة الخاصة أرفق لقطة شاشة من البث المباشر تُظهر رقم الجواد والسعر وكلمة SOLD، أو رابط مصدر رسمي. لا تُقبل المعلومة بدون إثبات. بياناتك لا تُنشر.</p>
+    <div class="tact w"><a class="btn g" id="t_dm" href="https://x.com/messages/compose?recipient_id=196309348">أرسل برسالة خاصة</a><span class="toast" id="t_msg" role="status"></span></div>
   </form></section></div>
 </div></section>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -310,18 +314,18 @@ $('mcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writ
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b)return;$('t_n').value=b.dataset.ask;tipLinks();$('tip').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('t_p').focus(),400)});
 function tipText(){
   const n=$('t_n').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const r=D.find(x=>String(x.n)===n);
-  if(!r)return null;
+  if(!r)return null;const nm=$('t_nm').value.trim(),ph=$('t_ph').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),evv=$('t_e').value.trim();if(nm.length<3||!/^\+?\d[\d\s-]{7,}$/.test(ph)||evv.length<4)return null;
   const p=$('t_p').value.trim(),b=$('t_b').value.trim(),ev=$('t_e').value.trim(),h=$('t_h').value.trim(),st=$('t_s').value;
   const L=['تأكيد صفقة — مزاد نادي سباقات الخيل 2026','الجواد رقم '+n+' ('+r.sx+'، '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'')+')','الحالة: '+st];
-  if(p)L.push('المبلغ: '+p+' ريال');if(b)L.push('المشتري: '+b);if(ev)L.push('المصدر: '+ev);if(h)L.push('من: '+h);
+  if(p)L.push('المبلغ: '+p+' ريال');if(b)L.push('المشتري: '+b);if(ev)L.push('المصدر: '+ev);L.push('الاسم: '+$('t_nm').value.trim());L.push('الجوال: '+$('t_ph').value.trim());if(h)L.push('حساب X: '+h);L.push('(مرفق: صورة الإثبات)');
   return L.join('\n');
 }
 function tipLinks(){const t=tipText();
   $('t_dm').href='https://x.com/messages/compose?recipient_id=196309348'+(t?'&text='+encodeURIComponent(t):'');
-  $('t_tw').href='https://x.com/intent/post?text='+encodeURIComponent('@xfahadzx\n'+(t||''));}
+  }
 $('tf').addEventListener('input',tipLinks);$('tf').addEventListener('change',tipLinks);
 $('tf').addEventListener('submit',e=>e.preventDefault());
-['t_dm','t_tw'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='اكتب رقم جواد صحيح من 1 إلى '+D.length;$('t_n').focus()}else $('t_msg').textContent='أرسل رسالتك من X بعد أن تُفتح. شكراً لك!'}));
+['t_dm'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='أكمل الحقول الإلزامية: رقم جواد صحيح (1–'+D.length+')، الاسم، رقم الجوال، ووصف الإثبات';$('t_n').focus()}else $('t_msg').textContent='بعد فتح الرسالة في X أرفق صورة الإثبات ثم أرسلها. شكراً لك!'}));
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;try{localStorage.setItem('hr-day',day)}catch(e){}render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
 Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
