@@ -116,6 +116,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 .tact{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ask{all:unset;cursor:pointer;margin-top:12px;margin-inline-start:8px;display:inline-flex;font-size:14px;font-weight:700;color:var(--wait);border:1px dashed currentColor;border-radius:999px;padding:8px 14px}
 .after{margin-top:32px}
+.offl{border-top:1px solid #3d6b55;padding-top:10px;font-size:14px;color:#c9d6cc}.offl b{color:#f3ecda;font-variant-numeric:tabular-nums}
 .foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 16px 40px;color:var(--mute);font-size:14px}
 .foot img{width:32px;height:32px}.foot a{color:inherit;font-weight:700}
 
@@ -127,7 +128,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 <section class="board"><div class="wrap">
   <h1 id="title">نتائج مزاد نادي سباقات الخيل 2026</h1>
   <p class="credit"><img src="avatar.jpg" alt="فهد الحريري"><span>جمع النتائج وتصديرها بواسطة <a href="https://x.com/XfahadzX">فهد الحريري ‎@xfahadzx</a></span></p>
-  <p class="sub">مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي هذا الإصدار اليوم الأول (29 نوفمبر، الأرقام 1–84) واليوم الثاني (30 نوفمبر، الأرقام 85–168).</p>
+  <p class="sub" id="sub">مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد).</p>
   <div class="grid">
     <div class="big" id="totals">
       <div><div class="labrow"><span class="lab" id="totLab">إجمالي المبيعات المؤكدة</span><span class="mark"><img src="avatar.jpg" alt="">@xfahadzx</span></div><div class="val" id="tot">—</div></div>
@@ -137,6 +138,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
         <div class="kpi"><b id="kTop">—</b><span>أعلى سعر (ريال)</span></div>
         <div class="kpi"><b id="kWait">—</b><span>بانتظار التحقق</span></div>
       </div>
+      <div class="offl" id="offl" hidden></div>
     </div>
     <div class="top" id="topSales"><h2>أعلى الصفقات</h2><div id="bars"></div></div>
   </div>
@@ -146,10 +148,10 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <div class="follow" id="follow"><p>يُحدَّث هذا التقرير بعد كل يوم مزاد حتى 6 ديسمبر، ويُعلَن التحديث أولاً على حسابي في X.</p>
     <a class="btn g" href="https://x.com/intent/follow?screen_name=xfahadzx">تابع ‎@xfahadzx</a>
     <button class="btn o" id="copy" type="button">صورة ملخص اليوم</button><span class="toast" id="toast" role="status"></span></div>
-  <div class="note" id="status"><b>حالة البيانات:</b> المصادر: بيانات الجياد الـ168 من كتاب المزاد، ونتائج البيع من تغريدات مزاد أبو عبيد في X (<b id="nConf">—</b> صفقة). المزاد لا ينشر تغريدة لكل صفقة: أعلن أن إجمالي اليوم الأول تجاوز <b>6,195,000 ريال</b>، بينما مجموع الصفقات المنشورة لذلك اليوم 5,025,000 ريال. الجياد «بانتظار التحقق» إما بيعت بمبالغ لم تُنشر (غالباً أقل من 100 ألف) أو لم تُبع. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
+  <div class="note" id="status"><b>حالة البيانات:</b> المصادر: بيانات الجياد من كتاب المزاد، ونتائج البيع من تغريدات مزاد أبو عبيد في X (<b id="nConf">—</b> صفقة). المزاد لا ينشر تغريدة لكل صفقة: أعلن أن إجمالي اليوم الأول تجاوز <b>6,195,000 ريال</b>، بينما مجموع الصفقات المنشورة لذلك اليوم 5,025,000 ريال. الجياد «بانتظار التحقق» إما بيعت بمبالغ لم تُنشر (غالباً أقل من 100 ألف) أو لم تُبع. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
   <h2 class="lh" id="lots">الجياد المعروضة</h2>
   <div class="tools" role="group" aria-label="تصفية">
-    <div class="seg" id="days"><button data-d="0" aria-pressed="true">اليومان</button><button data-d="1" aria-pressed="false">29 نوفمبر</button><button data-d="2" aria-pressed="false">30 نوفمبر</button></div>
+    <div class="seg" id="days"></div>
     <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option></select>
     <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option></select>
     <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
@@ -185,6 +187,7 @@ const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
 const cls=st=>st==='تم البيع'?'ok':st==='لم يتم البيع'?'no':'wait';
 let D=[],day=0;
 try{const v=localStorage.getItem('hr-day');if(v)day=+v}catch(e){}
+function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
 function ranks(rows){
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
   const agg=k=>{const m={};sold.forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c).slice(0,8)};
@@ -196,16 +199,21 @@ function board(rows){
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
   const tot=sold.reduce((a,r)=>a+r.p,0);
   $('tot').textContent=fmt(tot)+' ريال';
-  $('totLab').textContent='إجمالي المبيعات المؤكدة'+(day?(day===1?' · 29 نوفمبر':' · 30 نوفمبر'):'');
+  $('totLab').textContent='إجمالي المبيعات المؤكدة'+(day?' · '+dayDate(day):'');
   $('kSold').textContent=sold.length;
   $('kAvg').textContent=sold.length?fmt(Math.round(tot/sold.length)):'—';
   $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
+  {const o=offTxt();$('offl').hidden=!o;if(o){$('offl').innerHTML='';$('offl').append('الإجمالي المعلن رسمياً ('+o.lab+'): ');const b=document.createElement('b');b.textContent=fmt(o.sum)+' ريال';$('offl').append(b);}}
   $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
   const top=[...sold].sort((a,b)=>b.p-a.p).slice(0,6),mx=top[0]?.p||1;
   $('bars').innerHTML=top.length?top.map(r=>`<div class="bar"><span class="n">${r.n}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b)}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`).join(''):'<p class="empty">لا توجد صفقات مؤكدة لهذا اليوم بعد.</p>';
 }
 const URL0='https://xfahadzx.github.io/mazad2026/';
-const dayTxt=d=>d===1?'اليوم الأول':'اليوم الثاني';
+const DAYS=[[1,'29 نوفمبر','اليوم الأول'],[2,'30 نوفمبر','اليوم الثاني'],[3,'1 ديسمبر','اليوم الثالث'],[4,'2 ديسمبر','اليوم الرابع'],[5,'6 ديسمبر','اليوم الخامس']];
+let MAXD=2,OFF={};
+function offTxt(){const ks=day?[day]:DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]);const have=ks.filter(k=>OFF[k]);if(!have.length)return null;const sum=have.reduce((a,k)=>a+OFF[k],0);const lab=day?dayTxt(day):(have.length===ks.length?'كل الأيام':have.map(k=>dayTxt(k)).join(' و'));return {sum,lab};}
+const dayTxt=d=>DAYS[d-1][2];const dayDate=d=>DAYS[d-1][1];
+const allTxt=()=>MAXD===1?'اليوم الأول · 29 نوفمبر 2026':'الأيام '+MAXD+' الأولى · 29 نوفمبر – '+dayDate(MAXD)+' 2026';
 function shareUrl(r){
   const who=r.sx+' رقم '+r.n+' '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'');
   const t=r.st==='تم البيع'&&r.p?`${who} بيع بـ${fmt(r.p)} ريال في مزاد نادي سباقات الخيل 2026`:`${who} في مزاد نادي سباقات الخيل 2026`;
@@ -258,7 +266,7 @@ async function card(){
   c.direction='rtl';c.textAlign='right';
   // header
   c.fillStyle='#f3ecda';c.font='700 56px '+K;c.fillText('مزاد نادي سباقات الخيل 2026',W-70,120);
-  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day===1?'اليوم الأول · 29 نوفمبر 2026':day===2?'اليوم الثاني · 30 نوفمبر 2026':'اليومان الأول والثاني · 29–30 نوفمبر 2026',W-70,172);
+  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day?dayTxt(day)+' · '+dayDate(day)+' 2026':allTxt(),W-70,172);
   {const px=70,py=78,ph=46,pw=192;c.save();rr(c,px,py,pw,ph,23);
    c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
    c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
@@ -269,17 +277,18 @@ async function card(){
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
   const k=[[sold.length,'صفقة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط السعر'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
   k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
+  const OO=offTxt(),dy=OO?30:0;if(OO){c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('الإجمالي المعلن رسمياً ('+OO.lab+'): '+fmt(OO.sum)+' ريال',W-70,500)}
   // top list
-  c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530);
-  top.forEach((r,i)=>{const y=600+i*92;
+  c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530+dy);
+  top.forEach((r,i)=>{const y=600+dy+i*88;
     c.fillStyle='rgba(255,255,255,.08)';c.fillRect(70,y+28,W-140,2);
     c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(String(r.n),W-70,y);
     c.fillStyle='#f3ecda';c.font='700 30px '+P;c.fillText(r.sx+' · '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,''),W-170,y-8);
     c.fillStyle='#c9d6cc';c.font='400 23px '+P;c.fillText('المشتري: '+r.b,W-170,y+20);
     c.textAlign='left';c.direction='ltr';c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(fmt(r.p),70,y);c.direction='rtl';c.textAlign='right';
   });
-  if(!top.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,600)}
-  const yb=600+5*92+10;
+  if(!top.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,600+dy)}
+  const yb=600+dy+5*88+14;
   c.fillStyle='#f3ecda';c.font='700 28px '+P;c.fillText('من هم أكثر المشترين والبائعين؟',W-70,yb);
   c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('التفاصيل الكاملة في التقرير التفاعلي — الرابط في حساب \u200E@xfahadzx\u200E',W-70,yb+42,W-140);
   // credit band
@@ -312,10 +321,10 @@ function tipLinks(){const t=tipText();
   $('t_tw').href='https://x.com/intent/post?text='+encodeURIComponent('@xfahadzx\n'+(t||''));}
 $('tf').addEventListener('input',tipLinks);$('tf').addEventListener('change',tipLinks);
 $('tf').addEventListener('submit',e=>e.preventDefault());
-['t_dm','t_tw'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='اكتب رقم جواد صحيح من 1 إلى 168';$('t_n').focus()}else $('t_msg').textContent='أرسل رسالتك من X بعد أن تُفتح. شكراً لك!'}));
+['t_dm','t_tw'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='اكتب رقم جواد صحيح من 1 إلى '+D.length;$('t_n').focus()}else $('t_msg').textContent='أرسل رسالتك من X بعد أن تُفتح. شكراً لك!'}));
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;try{localStorage.setItem('hr-day',day)}catch(e){}render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
-Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{D=cat.map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
 </script>
 </body>
