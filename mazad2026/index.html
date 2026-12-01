@@ -87,6 +87,19 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 .labrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .mark{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:0;border-radius:999px;font-size:13px;font-weight:700;color:#c9d6cc;direction:ltr;background:transparent}
 .mark img{width:26px;height:26px}
+.dsum{margin:0 0 18px}.dsum h2{font-size:20px;margin:0 0 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+@media (max-width:640px){.dgrid{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.dcard{scroll-snap-align:start}}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.dcard.new{border:2px solid var(--gold)}.dcard:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dcard .dh{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}.dcard .dh b{color:var(--ink)}
+.dcard .dv{font:700 28px/1.1 "IBM Plex Sans Arabic",sans-serif;color:var(--green2);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .dcard .dv{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dcard .dv{color:var(--gold)}}
+.dcard .dl{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.chips .ok{color:var(--ok)}.chips .no{color:var(--no)}.chips .wt{color:var(--wait)}
+.dcard .dt{border-top:1px solid var(--line);padding-top:8px;font-size:14px}.dcard .dt small{display:block;color:var(--mute)}
+.dcard .btn{align-self:stretch;text-align:center;cursor:pointer}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:12px}
 .follow p{margin:0;flex:1 1 280px}
 .btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;box-sizing:border-box}
@@ -146,6 +159,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 </div></section>
 
 <section class="band"><div class="wrap">
+  <section class="dsum" id="dsum" aria-labelledby="dsumh"><h2 id="dsumh">ملخص كل يوم</h2><div class="dgrid" id="dgrid"></div></section>
   <div class="follow" id="follow"><p>يُحدَّث هذا التقرير بعد كل يوم مزاد حتى 6 ديسمبر، ويُعلَن التحديث أولاً على حسابي في X.</p>
     <a class="btn g" href="https://x.com/intent/follow?screen_name=xfahadzx">تابع ‎@xfahadzx</a>
     <button class="btn o" id="copy" type="button">صورة ملخص اليوم</button><span class="toast" id="toast" role="status"></span></div>
@@ -243,6 +257,17 @@ function lot(r){
   <dt>المصدر</dt><dd>${esc(r.src||'لم تُجمع بعد')}</dd>
   </dl><div class="sum">${parts}<a class="share" href="${shareUrl(r)}">شارك هذا الجواد على X</a>${r.st==='بانتظار التحقق'?`<button class="ask" type="button" data-ask="${r.n}">عندك تأكيد لهذا الجواد؟</button>`:''}</div></div></details>`;
 }
+function daySum(){
+  const ks=DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]).reverse();
+  $('dgrid').innerHTML=ks.map((k,i)=>{const R=D.filter(r=>r.d===k),S=R.filter(r=>r.st==='تم البيع'&&r.p),c=st=>R.filter(r=>r.st===st).length;
+    const t=OFF[k]||S.reduce((a,r)=>a+r.p,0),top=[...S].sort((a,b)=>b.p-a.p)[0],w=c('بانتظار التحقق');
+    return `<div class="dcard${i===0?' new':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
+    <div class="dh"><b>${dayTxt(k)}</b><span>${dayDate(k)}</span></div>
+    <div><div class="dv">${fmt(t)}</div><div class="dl">ريال · ${OFF[k]?'معلن رسمياً':'مجموع المؤكد'}</div></div>
+    <div class="chips"><span class="ok">${S.length} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('منسحب')?`<span class="no">${c('منسحب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
+    ${top?`<div class="dt">أعلى صفقة: #${top.n} · ${fmt(top.p)} ريال<small>${esc(top.b)}</small></div>`:''}
+    <button class="btn g" type="button" data-dimg="${k}">صورة ملخص اليوم</button></div>`}).join('');
+}
 function render(){
   const q=$('q').value.trim(),fs=$('fs').value,fo=$('fo').value;
   const byDay=D.filter(r=>!day||r.d===day);
@@ -272,7 +297,7 @@ async function card(){
   c.direction='rtl';c.textAlign='right';
   // header
   c.fillStyle='#f3ecda';c.font='700 56px '+K;c.fillText('مزاد نادي سباقات الخيل 2026',W-70,120);
-  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day?dayTxt(day)+' · '+dayDate(day)+' 2026':allTxt(),W-70,172);
+  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day?'ملخص '+dayTxt(day)+' · '+dayDate(day)+' 2026':allTxt(),W-70,172);
   {const px=70,py=78,ph=46,pw=192;c.save();rr(c,px,py,pw,ph,23);
    c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
    c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
@@ -283,7 +308,7 @@ async function card(){
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
   const k=[[sold.length,'صفقة مؤكدة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط المؤكدة'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
   k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
-  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة',W-70,500);
+  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة'+(day?' · '+rows.filter(r=>r.st==='لم يتم البيع').length+' لم يُبع · '+rows.filter(r=>r.st==='منسحب').length+' مسحوب':''),W-70,500,W-140);
   // top list
   c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530+dy);
   top.forEach((r,i)=>{const y=600+dy+i*88;
@@ -307,7 +332,10 @@ async function card(){
   lastName='mazad-2026-'+(day?('day'+day):'all')+'.png';
   return new Promise(res=>cv.toBlob(b=>{lastBlob=b;res(URL.createObjectURL(b))},'image/png'));
 }
-$('copy').addEventListener('click',async()=>{const u=await card();$('mimg').src=u;$('mdl').href=u;$('mdl').download=lastName;try{$('mshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/png'})]}))}catch(e){$('mshare').hidden=true}$('mtoast').textContent='';$('modal').hidden=false;$('mclose').focus()});
+async function openCard(dd){const pv=day;if(dd!=null)day=dd;let u;try{u=await card()}finally{day=pv}$('mimg').src=u;$('mdl').href=u;$('mdl').download=lastName;try{$('mshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/png'})]}))}catch(e){$('mshare').hidden=true}$('mtoast').textContent='';$('modal').hidden=false;$('mclose').focus()}
+$('copy').addEventListener('click',()=>openCard());
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dimg]');if(b){e.stopPropagation();openCard(+b.dataset.dimg);return}const c=e.target.closest('[data-dd]');if(c){day=+c.dataset.dd;render();$('lots').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('dgrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-dd]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
 $('mclose').addEventListener('click',()=>{$('modal').hidden=true});
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').hidden=true});
@@ -330,7 +358,7 @@ $('tf').addEventListener('submit',e=>e.preventDefault());
 ['t_dm'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='أكمل الحقول الإلزامية: رقم جواد صحيح (1–'+D.length+')، الاسم، رقم الجوال، ووصف الإثبات';$('t_n').focus()}else $('t_msg').textContent='بعد فتح الرسالة في X أرفق صورة الإثبات ثم أرسلها. شكراً لك!'}));
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
-Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
 </script>
 </body>
