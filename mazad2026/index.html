@@ -134,8 +134,8 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
     <div class="big" id="totals">
       <div><div class="labrow"><span class="lab" id="totLab">إجمالي المبيعات المؤكدة</span><span class="mark"><img src="avatar.jpg" alt="">@xfahadzx</span></div><div class="val" id="tot">—</div></div>
       <div class="kpis">
-        <div class="kpi"><b id="kSold">—</b><span>مباع</span></div>
-        <div class="kpi"><b id="kAvg">—</b><span>متوسط السعر (ريال)</span></div>
+        <div class="kpi"><b id="kSold">—</b><span>صفقة مؤكدة</span></div>
+        <div class="kpi"><b id="kAvg">—</b><span>متوسط الصفقات المؤكدة</span></div>
         <div class="kpi"><b id="kTop">—</b><span>أعلى سعر (ريال)</span></div>
         <div class="kpi"><b id="kWait">—</b><span>بانتظار التحقق</span></div>
       </div>
@@ -198,16 +198,18 @@ function ranks(rows){
   const html=L=>L.length?L.map(([n,v],i)=>`<div class="rr"><span class="i">${i+1}</span><span>${esc(n)}<small>${v.c} ${v.c===1?'جواد':v.c===2?'جوادان':'جياد'} · الأرقام: ${v.l.join('، ')}</small></span><span class="v">${fmt(v.t)} ريال</span></div>`).join(''):'<p class="empty" style="color:var(--mute)">لا توجد صفقات مؤكدة بعد.</p>';
   $('rkB').innerHTML=html(agg('b'));$('rkS').innerHTML=html(agg('sel'));
 }
+function headTot(rows){const ks=day?[day]:DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]);let t=0,allOff=true;ks.forEach(k=>{if(OFF[k])t+=OFF[k];else{allOff=false;t+=rows.filter(r=>r.d===k&&r.st==='تم البيع'&&r.p).reduce((a,r)=>a+r.p,0)}});return {t,allOff};}
 function board(rows){
   ranks(rows);
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
   const tot=sold.reduce((a,r)=>a+r.p,0);
-  $('tot').textContent=fmt(tot)+' ريال';
-  $('totLab').textContent='إجمالي المبيعات المؤكدة'+(day?' · '+dayDate(day):'');
+  const H=headTot(rows);
+  $('tot').textContent=fmt(H.t)+' ريال';
+  $('totLab').textContent='إجمالي المبيعات '+(H.allOff?'المعلن رسمياً':'(رسمي + مؤكد)')+(day?' · '+dayDate(day):'');
   $('kSold').textContent=sold.length;
   $('kAvg').textContent=sold.length?fmt(Math.round(tot/sold.length)):'—';
   $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
-  {const o=offTxt();$('offl').hidden=!o;if(o){$('offl').innerHTML='';$('offl').append('الإجمالي المعلن رسمياً ('+o.lab+'): ');const b=document.createElement('b');b.textContent=fmt(o.sum)+' ريال';$('offl').append(b);}}
+  {$('offl').hidden=false;$('offl').innerHTML='';$('offl').append('منها مؤكد بالتفاصيل: ');const b=document.createElement('b');b.textContent=fmt(tot)+' ريال في '+sold.length+' صفقة';$('offl').append(b);}
   $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
   const top=[...sold].sort((a,b)=>b.p-a.p).slice(0,6),mx=top[0]?.p||1;
   $('bars').innerHTML=top.length?top.map(r=>`<div class="bar"><span class="n">${r.n}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b)}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`).join(''):'<p class="empty">لا توجد صفقات مؤكدة لهذا اليوم بعد.</p>';
@@ -217,7 +219,7 @@ const DAYS=[[1,'29 نوفمبر','اليوم الأول'],[2,'30 نوفمبر','
 let MAXD=2,OFF={};
 function offTxt(){const ks=day?[day]:DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]);const have=ks.filter(k=>OFF[k]);if(!have.length)return null;const sum=have.reduce((a,k)=>a+OFF[k],0);const lab=day?dayTxt(day):(have.length===ks.length?'كل الأيام':have.map(k=>dayTxt(k)).join(' و'));return {sum,lab};}
 const dayTxt=d=>DAYS[d-1][2];const dayDate=d=>DAYS[d-1][1];
-const allTxt=()=>MAXD===1?'اليوم الأول · 29 نوفمبر 2026':'الأيام '+MAXD+' الأولى · 29 نوفمبر – '+dayDate(MAXD)+' 2026';
+const allTxt=()=>MAXD===1?'اليوم الأول · 29 نوفمبر 2026':['','','اليومان الأول والثاني','الأيام الثلاثة الأولى','الأيام الأربعة الأولى','أيام المزاد الخمسة'][MAXD]+' · 29 نوفمبر – '+dayDate(MAXD)+' 2026';
 function shareUrl(r){
   const who=r.sx+' رقم '+r.n+' '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'');
   const t=r.st==='تم البيع'&&r.p?`${who} بيع بـ${fmt(r.p)} ريال في مزاد نادي سباقات الخيل 2026`:`${who} في مزاد نادي سباقات الخيل 2026`;
@@ -276,12 +278,12 @@ async function card(){
    c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
   // total panel
   c.fillStyle='#18523b';rr(c,70,210,W-140,250,22);c.fill();
-  c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('إجمالي المبيعات المؤكدة',W-110,265);
-  c.fillStyle='#c9a04a';c.font='700 96px '+P;c.fillText(fmt(tot)+' ريال',W-110,370);
+  c.fillStyle='#c9d6cc';c.font='400 28px '+P;const HH=headTot(rows);c.fillText('إجمالي المبيعات '+(HH.allOff?'المعلن رسمياً':'(رسمي + مؤكد)'),W-110,265);
+  c.fillStyle='#c9a04a';c.font='700 96px '+P;c.fillText(fmt(HH.t)+' ريال',W-110,370);
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
-  const k=[[sold.length,'صفقة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط السعر'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
+  const k=[[sold.length,'صفقة مؤكدة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط المؤكدة'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
   k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
-  const OO=offTxt(),dy=OO?30:0;if(OO){c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('الإجمالي المعلن رسمياً ('+OO.lab+'): '+fmt(OO.sum)+' ريال',W-70,500)}
+  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة',W-70,500);
   // top list
   c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530+dy);
   top.forEach((r,i)=>{const y=600+dy+i*88;
