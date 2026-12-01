@@ -153,7 +153,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <h2 class="lh" id="lots">الجياد المعروضة</h2>
   <div class="tools" role="group" aria-label="تصفية">
     <div class="seg" id="days"></div>
-    <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option></select>
+    <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option><option>منسحب</option></select>
     <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option></select>
     <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
     <input id="q" type="search" placeholder="ابحث برقم، فحل، أم، بائع أو مشتري">
@@ -188,7 +188,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
-const cls=st=>st==='تم البيع'?'ok':st==='لم يتم البيع'?'no':'wait';
+const cls=st=>st==='تم البيع'?'ok':(st==='لم يتم البيع'||st==='منسحب')?'no':'wait';
 let D=[],day=0;
 try{const v=localStorage.getItem('hr-day');if(v)day=+v}catch(e){}
 function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
