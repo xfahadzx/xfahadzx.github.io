@@ -264,7 +264,7 @@ function daySum(){
     return `<div class="dcard${i===0?' new':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
     <div class="dh"><b>${dayTxt(k)}</b><span>${dayDate(k)}</span></div>
     <div><div class="dv">${fmt(t)}</div><div class="dl">ريال · ${OFF[k]?'معلن رسمياً':'مجموع المؤكد'}</div></div>
-    <div class="chips"><span class="ok">${S.length} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('منسحب')?`<span class="no">${c('منسحب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
+    <div class="chips"><span class="ok">${c('تم البيع')} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('منسحب')?`<span class="no">${c('منسحب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
     ${top?`<div class="dt">أعلى صفقة: #${top.n} · ${fmt(top.p)} ريال<small>${esc(top.b)}</small></div>`:''}
     <button class="btn g" type="button" data-dimg="${k}">صورة ملخص اليوم</button></div>`}).join('');
 }
