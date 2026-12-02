@@ -117,6 +117,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 .mhint{margin:0;font-size:13px;color:var(--mute)}
 .ranks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:6px 0 26px}
 .rk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rkh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.rkh h2{margin:0}.rkh .btn{font-size:14px;padding:6px 12px;cursor:pointer}
 .rk h2,.lh{font-size:22px;margin:0 0 10px}.lh{margin-top:8px}
 .rr{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .rr:last-child{border-bottom:0}.rr .i{color:var(--mute);font-weight:700}.rr small{display:block;color:var(--mute);font-size:13px}
@@ -174,7 +175,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
     <span class="count" id="count"></span>
   </div>
     <div class="list" id="list"></div>
-  <div class="after"><section class="ranks" id="ranks"><div class="rk"><h2>أكثر المشترين</h2><div id="rkB"></div></div><div class="rk"><h2>أكثر البائعين</h2><div id="rkS"></div></div></section>
+  <div class="after"><section class="ranks" id="ranks"><div class="rk"><div class="rkh"><h2>أكثر المشترين</h2><button class="btn o" type="button" data-rimg="b">شارك القائمة</button></div><div id="rkB"></div></div><div class="rk"><div class="rkh"><h2>أكثر البائعين</h2><button class="btn o" type="button" data-rimg="sel">شارك القائمة</button></div><div id="rkS"></div></div></section>
   <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها برسالة خاصة مع إثبات، وتُضاف للتقرير بعد التحقق منها.</p></div>
   <form id="tf" class="tform" novalidate>
     <label>رقم الجواد<input id="t_n" inputmode="numeric" required placeholder="مثال: 47"></label>
@@ -206,6 +207,39 @@ const cls=st=>st==='تم البيع'?'ok':(st==='لم يتم البيع'||st==='
 let D=[],day=0;
 
 function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
+function aggBy(rows,k){const m={};rows.filter(r=>r.st==='تم البيع'&&r.p).forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c)}
+async function rankCard(k){
+  try{await Promise.all(['700 64px "IBM Plex Sans Arabic"','400 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)))}catch(e){}
+  if(!AV.complete)await new Promise(r=>{AV.onload=AV.onerror=r});
+  const rows=D.filter(r=>!day||r.d===day),L=aggBy(rows,k).slice(0,8),buy=k==='b';
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const P='"IBM Plex Sans Arabic",Tahoma,sans-serif';c.direction='rtl';c.textAlign='right';
+  c.fillStyle='#0f3b2a';c.fillRect(0,0,W,H);
+  c.fillStyle='#f3ecda';c.font='700 56px '+P;c.fillText('مزاد نادي سباقات الخيل 2026',W-70,120);
+  c.fillStyle='#c9d6cc';c.font='400 30px '+P;c.fillText(day?dayTxt(day)+' · '+dayDate(day)+' 2026':allTxt(),W-70,172);
+  {const px=70,py=78;c.save();c.beginPath();c.arc(px+23,py+23,18,0,Math.PI*2);c.clip();try{c.drawImage(AV,px+5,py+5,36,36)}catch(e){}c.restore();
+   c.save();c.direction='ltr';c.textAlign='left';c.fillStyle='#c9d6cc';c.font='700 24px '+P;c.fillText('@xfahadzx',px+52,py+31);c.restore();}
+  c.fillStyle='#18523b';rr(c,70,210,W-140,110,22);c.fill();
+  c.fillStyle='#c9a04a';c.font='700 54px '+P;c.fillText(buy?'أكثر المشترين':'أكثر البائعين',W-110,283);
+  c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.textAlign='left';c.direction='ltr';c.fillText('',110,283);c.direction='rtl';c.textAlign='right';
+  c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('حسب إجمالي الصفقات المؤكدة بالتفاصيل',W-70,360);
+  L.forEach(([n,v],i)=>{const y=430+i*88;
+    c.fillStyle='rgba(255,255,255,.08)';c.fillRect(70,y+30,W-140,2);
+    c.fillStyle='#c9a04a';c.font='700 36px '+P;c.fillText(String(i+1),W-70,y);
+    c.fillStyle='#f3ecda';c.font='700 30px '+P;c.fillText(n,W-130,y-6,640);
+    c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText(v.c+' '+(v.c===1?'جواد':v.c===2?'جوادان':'جياد'),W-130,y+22);
+    c.textAlign='left';c.direction='ltr';c.fillStyle='#c9a04a';c.font='700 32px '+P;c.fillText(fmt(v.t),70,y);c.fillStyle='#c9d6cc';c.font='400 20px '+P;c.fillText('ريال',70,y+24);c.direction='rtl';c.textAlign='right';});
+  if(!L.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,440)}
+  c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('القائمة الكاملة ونتائج كل جواد في التقرير التفاعلي — الرابط في حساب ‎@xfahadzx‎',W-70,H-215,W-140);
+  c.fillStyle='#c9a04a';c.fillRect(0,H-170,W,170);
+  const ax=W-70-100,ay=H-135;c.save();c.beginPath();c.arc(ax+50,ay+50,50,0,Math.PI*2);c.clip();try{c.drawImage(AV,ax,ay,100,100)}catch(e){}c.restore();
+  c.strokeStyle='#0f3b2a';c.lineWidth=4;c.beginPath();c.arc(ax+50,ay+50,50,0,Math.PI*2);c.stroke();
+  c.fillStyle='#0f3b2a';c.font='400 26px '+P;c.fillText('جمع النتائج وتصديرها بواسطة',ax-24,H-105);
+  c.font='700 40px '+P;c.fillText('فهد الحريري',ax-24,H-55);
+  c.textAlign='left';c.direction='ltr';c.font='700 40px '+P;c.fillText('@xfahadzx',70,H-55);c.font='400 22px '+P;c.fillText('x.com/XfahadzX',70,H-105);
+  lastName='mazad-2026-'+(buy?'buyers':'sellers')+'-'+(day?('day'+day):'all')+'.png';
+  return new Promise(res=>cv.toBlob(b=>{lastBlob=b;res(URL.createObjectURL(b))},'image/png'));
+}
 function ranks(rows){
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
   const agg=k=>{const m={};sold.forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c).slice(0,8)};
@@ -332,8 +366,9 @@ async function card(){
   lastName='mazad-2026-'+(day?('day'+day):'all')+'.png';
   return new Promise(res=>cv.toBlob(b=>{lastBlob=b;res(URL.createObjectURL(b))},'image/png'));
 }
-async function openCard(dd){const pv=day;if(dd!=null)day=dd;let u;try{u=await card()}finally{day=pv}$('mimg').src=u;$('mdl').href=u;$('mdl').download=lastName;try{$('mshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/png'})]}))}catch(e){$('mshare').hidden=true}$('mtoast').textContent='';$('modal').hidden=false;$('mclose').focus()}
+async function openCard(dd,mk){const pv=day;if(dd!=null)day=dd;let u;try{u=await (mk||card)()}finally{day=pv}$('mimg').src=u;$('mdl').href=u;$('mdl').download=lastName;try{$('mshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([lastBlob],lastName,{type:'image/png'})]}))}catch(e){$('mshare').hidden=true}$('mtoast').textContent='';$('modal').hidden=false;$('mclose').focus()}
 $('copy').addEventListener('click',()=>openCard());
+$('ranks').addEventListener('click',e=>{const b=e.target.closest('[data-rimg]');if(b)openCard(null,()=>rankCard(b.dataset.rimg))});
 $('dgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dimg]');if(b){e.stopPropagation();openCard(+b.dataset.dimg);return}const c=e.target.closest('[data-dd]');if(c){day=+c.dataset.dd;render();$('lots').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('dgrid').addEventListener('keydown',e=>{const c=e.target.closest('[data-dd]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
 $('mclose').addEventListener('click',()=>{$('modal').hidden=true});
