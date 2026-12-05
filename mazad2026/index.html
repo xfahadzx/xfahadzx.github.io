@@ -28,7 +28,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f4efe4,#0d1512);--paper:light-dark(#fffdf8,#14201b);--ink:light-dark(#17221d,#ece6d8);
 --line:light-dark(#e2d9c6,#24342c);--green:#0f3b2a;--green2:#18523b;
---gold:#c9a04a;--ok:light-dark(#1b7f3a,#5fcf86);--no:light-dark(#b3261e,#f08a80);--wait:light-dark(#8a6d00,#e3c35a)}
+--gold:#c9a04a;--ok:light-dark(#1b7f3a,#5fcf86);--no:light-dark(#b3261e,#f08a80);--wait:light-dark(#8a6d00,#e3c35a);--wd:light-dark(#6b7280,#a1a1aa)}
 :root{--mute:light-dark(#5d6a62,#9faea5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -72,7 +72,7 @@ input{flex:1 1 220px}
 .cell{display:flex;flex-direction:column;font-size:14px}
 .res{text-align:start;display:flex;flex-direction:column;align-items:flex-start}
 .tag{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.tag.ok{color:var(--ok)}.tag.no{color:var(--no)}.tag.wait{color:var(--wait)}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--no)}.tag.wait{color:var(--wait)}.tag.wd{color:var(--wd)}
 .price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:3px}
 .body{padding:4px 16px 16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
 dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}dt{color:var(--mute)}dd{margin:0}
@@ -97,7 +97,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 :root[data-theme=dark] .dcard .dv{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dcard .dv{color:var(--gold)}}
 .dcard .dl{font-size:13px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
-.chips .ok{color:var(--ok)}.chips .no{color:var(--no)}.chips .wt{color:var(--wait)}
+.chips .ok{color:var(--ok)}.chips .no{color:var(--no)}.chips .wt{color:var(--wait)}.chips .wd{color:var(--wd)}
 .dcard .dt{border-top:1px solid var(--line);padding-top:8px;font-size:14px}.dcard .dt small{display:block;color:var(--mute)}
 .dcard .btn{align-self:stretch;text-align:center;cursor:pointer}
 .follow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:14px 18px;margin-bottom:12px}
@@ -168,7 +168,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <h2 class="lh" id="lots">الجياد المعروضة</h2>
   <div class="tools" role="group" aria-label="تصفية">
     <div class="seg" id="days"></div>
-    <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option><option>منسحب</option></select>
+    <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option><option>مسحوب</option></select>
     <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option></select>
     <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
     <input id="q" type="search" placeholder="ابحث برقم، فحل، أم، بائع أو مشتري">
@@ -179,7 +179,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها برسالة خاصة مع إثبات، وتُضاف للتقرير بعد التحقق منها.</p></div>
   <form id="tf" class="tform" novalidate>
     <label>رقم الجواد<input id="t_n" inputmode="numeric" required placeholder="مثال: 47"></label>
-    <label>الحالة<select id="t_s"><option>تم البيع</option><option>لم يتم البيع</option><option>منسحب</option></select></label>
+    <label>الحالة<select id="t_s"><option>تم البيع</option><option>لم يتم البيع</option><option>مسحوب</option></select></label>
     <label>المبلغ (ريال)<input id="t_p" inputmode="numeric" placeholder="مثال: 85000"></label>
     <label>المشتري<input id="t_b" placeholder="اسم المشتري"></label>
     <label class="w">وصف الإثبات *<input id="t_e" required placeholder="مثال: لقطة من البث — LOT 88 — 35,000 SR"></label>
@@ -203,7 +203,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
-const cls=st=>st==='تم البيع'?'ok':(st==='لم يتم البيع'||st==='منسحب')?'no':'wait';
+const cls=st=>st==='تم البيع'?'ok':st==='لم يتم البيع'?'no':st==='مسحوب'?'wd':'wait';
 let D=[],day=0;
 
 function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
@@ -298,7 +298,7 @@ function daySum(){
     return `<div class="dcard${i===0?' new':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
     <div class="dh"><b>${dayTxt(k)}</b><span>${dayDate(k)}</span></div>
     <div><div class="dv">${fmt(t)}</div><div class="dl">ريال · ${OFF[k]?'معلن رسمياً':'مجموع المؤكد'}</div></div>
-    <div class="chips"><span class="ok">${c('تم البيع')} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('منسحب')?`<span class="no">${c('منسحب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
+    <div class="chips"><span class="ok">${c('تم البيع')} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('مسحوب')?`<span class="wd">${c('مسحوب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
     ${top?`<div class="dt">أعلى صفقة: #${top.n} · ${fmt(top.p)} ريال<small>${esc(top.b)}</small></div>`:''}
     <button class="btn g" type="button" data-dimg="${k}">صورة ملخص اليوم</button></div>`}).join('');
 }
@@ -342,7 +342,7 @@ async function card(){
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
   const k=[[sold.length,'صفقة مؤكدة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط المؤكدة'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
   k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
-  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة'+(day?' · '+rows.filter(r=>r.st==='لم يتم البيع').length+' لم يُبع · '+rows.filter(r=>r.st==='منسحب').length+' مسحوب':''),W-70,500,W-140);
+  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة'+(day?' · '+rows.filter(r=>r.st==='لم يتم البيع').length+' لم يُبع · '+rows.filter(r=>r.st==='مسحوب').length+' مسحوب':''),W-70,500,W-140);
   // top list
   c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530+dy);
   top.forEach((r,i)=>{const y=600+dy+i*88;

@@ -30,9 +30,9 @@ for row in ws.iter_rows(min_row=2,max_row=n):
     for c in row:
         c.font=Font(name=F,size=10); c.border=B; c.alignment=Alignment(vertical='top',wrap_text=c.column in (6,7,13,16,17,18),horizontal='right' if c.column>2 else 'center')
     row[14].number_format='#,##0;-#,##0;"-"'
-    row[13].font=Font(name=F,size=10,bold=True,color={'تم البيع':'1B7F3A','لم يتم البيع':'B3261E'}.get(row[13].value,'8A6D00'))
+    row[13].font=Font(name=F,size=10,bold=True,color={'تم البيع':'1B7F3A','لم يتم البيع':'B3261E','مسحوب':'6B7280'}.get(row[13].value,'8A6D00'))
 ws.freeze_panes='B2'; ws.auto_filter.ref=f'A1:{get_column_letter(len(cols))}{n}'
-dv=DataValidation(type='list',formula1='"تم البيع,لم يتم البيع,منسحب,بانتظار التحقق"',allow_blank=True); ws.add_data_validation(dv); dv.add(f'N2:N{n}')
+dv=DataValidation(type='list',formula1='"تم البيع,لم يتم البيع,مسحوب,بانتظار التحقق"',allow_blank=True); ws.add_data_validation(dv); dv.add(f'N2:N{n}')
 # Summary sheet
 s=wb.create_sheet('الملخص اليومي'); s.sheet_view.rightToLeft=True
 NAMES=['اليوم الأول','اليوم الثاني','اليوم الثالث','اليوم الرابع','اليوم الخامس']
