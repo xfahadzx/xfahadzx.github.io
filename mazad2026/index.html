@@ -39,12 +39,13 @@ h1,h2{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:ba
 .board h1{font-size:clamp(28px,4.2vw,46px)}
 .board .h1s{font-size:clamp(16px,2.1vw,22px);color:#e8dfc8;margin:4px 0 10px;font-weight:500}
 .seg button.ar{color:#8a5a1f;font-weight:700}.seg button.ar[aria-pressed=true]{background:#8a5a1f;color:#fff8e8}
-.top h2.t2{margin-top:18px}.bar .n small{display:block;font-size:11px;color:#e8c98a;font-weight:500}
+.bar .n small{display:block;font-size:11px;color:#e8c98a;font-weight:500}
 .lot .num small{display:block;font-size:11px;color:#8a5a1f}
 .sum .hb{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .dcard.arc .dh b{color:#8a5a1f}
 .board p.sub{color:#c9d6cc;margin:.4em 0 0;max-width:70ch}
-.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:28px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:28px;align-items:start}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(18px,3vw,40px);align-items:start}.tl[hidden]{display:none}
 .big{background:var(--green2);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
 .big .lab{color:#c9d6cc;font-size:14px}
 .big .val{font:700 clamp(34px,6vw,58px)/1 "IBM Plex Sans Arabic",sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -162,7 +163,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
       </div>
       <div class="offl" id="offl" hidden></div>
     </div>
-    <div class="top" id="topSales"><h2 id="topH1">أعلى الصفقات · الخيل الهجينة (Thoroughbred)</h2><div id="bars"></div><h2 class="t2" id="topH2">أعلى الصفقات · الخيل العربية الأصيلة</h2><div id="bars2"></div></div>
+    <div class="top" id="topSales"><div class="tl" id="tl1"><h2 id="topH1">أعلى الصفقات · الخيل الهجينة (Thoroughbred)</h2><div id="bars"></div></div><div class="tl" id="tl2"><h2 id="topH2">أعلى الصفقات · الخيل العربية الأصيلة</h2><div id="bars2"></div></div></div>
   </div>
 </div></section>
 
@@ -266,13 +267,12 @@ function board(rows){
   $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
   {$('offl').hidden=false;$('offl').innerHTML='';$('offl').append('منها مؤكد بالتفاصيل: ');const b=document.createElement('b');b.textContent=fmt(tot)+' ريال في '+sold.length+' صفقة';$('offl').append(b);}
   $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
-  const bh=r=>`<div class="bar"><span class="n">${r.n}${r.br==='ar'?'<small>عربي</small>':''}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b||'—')}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`;
+  const bh=(r,mx)=>`<div class="bar"><span class="n">${r.n}${r.br==='ar'?'<small>عربي</small>':''}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b||'—')}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`;
   const T1=[...sold].filter(r=>r.br!=='ar').sort((a,b)=>b.p-a.p).slice(0,5),T2=[...sold].filter(r=>r.br==='ar').sort((a,b)=>b.p-a.p).slice(0,5);
-  const mx=Math.max(1,...T1.map(r=>r.p),...T2.map(r=>r.p));
   const showTB=day!==6,showAR=HASAR&&(!day||day===6);
-  $('topH1').hidden=$('bars').hidden=!showTB;$('topH2').hidden=$('bars2').hidden=!showAR;
-  $('bars').innerHTML=T1.length?T1.map(bh).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
-  $('bars2').innerHTML=T2.length?T2.map(bh).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
+  $('tl1').hidden=!showTB;$('tl2').hidden=!showAR;
+  $('bars').innerHTML=T1.length?T1.map(r=>bh(r,T1[0].p)).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
+  $('bars2').innerHTML=T2.length?T2.map(r=>bh(r,T2[0].p)).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
 }
 const URL0='https://xfahadzx.github.io/mazad2026/';
 const DAYS=[[1,'29 نوفمبر','اليوم الأول'],[2,'30 نوفمبر','اليوم الثاني'],[3,'1 ديسمبر','اليوم الثالث'],[4,'2 ديسمبر','اليوم الرابع'],[5,'6 ديسمبر','اليوم الخامس'],[6,'13 ديسمبر','يوم الخيل العربية']];
