@@ -37,6 +37,12 @@ h1,h2{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:ba
 .board{background:var(--green);color:#f3ecda;padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .board h1{font-size:clamp(28px,4.2vw,46px)}
+.board .h1s{font-size:clamp(16px,2.1vw,22px);color:#e8dfc8;margin:4px 0 10px;font-weight:500}
+.seg button.ar{color:#8a5a1f;font-weight:700}.seg button.ar[aria-pressed=true]{background:#8a5a1f;color:#fff8e8}
+.top h2.t2{margin-top:18px}.bar .n small{display:block;font-size:11px;color:#e8c98a;font-weight:500}
+.lot .num small{display:block;font-size:11px;color:#8a5a1f}
+.sum .hb{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.dcard.arc .dh b{color:#8a5a1f}
 .board p.sub{color:#c9d6cc;margin:.4em 0 0;max-width:70ch}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:28px;align-items:start}
 .big{background:var(--green2);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
@@ -142,6 +148,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 <body>
 <section class="board"><div class="wrap">
   <h1 id="title">نتائج مزاد نادي سباقات الخيل 2026</h1>
+  <p class="h1s">(للخيل الهجينة Thoroughbred والخيل العربية الأصيلة)</p>
   <p class="credit"><img src="avatar.jpg" alt="فهد الحريري"><span>جمع النتائج وتصديرها بواسطة <a href="https://x.com/XfahadzX">فهد الحريري ‎@xfahadzx</a></span></p>
   <p class="sub" id="sub">مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد).</p>
   <div class="grid">
@@ -155,13 +162,13 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
       </div>
       <div class="offl" id="offl" hidden></div>
     </div>
-    <div class="top" id="topSales"><h2>أعلى الصفقات</h2><div id="bars"></div></div>
+    <div class="top" id="topSales"><h2 id="topH1">أعلى الصفقات · الخيل الهجينة (Thoroughbred)</h2><div id="bars"></div><h2 class="t2" id="topH2">أعلى الصفقات · الخيل العربية الأصيلة</h2><div id="bars2"></div></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
   <section class="dsum" id="dsum" aria-labelledby="dsumh"><h2 id="dsumh">ملخص كل يوم</h2><div class="dgrid" id="dgrid"></div></section>
-  <div class="follow" id="follow"><p>يُحدَّث هذا التقرير بعد كل يوم مزاد حتى 6 ديسمبر، ويُعلَن التحديث أولاً على حسابي في X.</p>
+  <div class="follow" id="follow"><p>يغطي التقرير مزاد الخيل الهجينة (29 نوفمبر – 6 ديسمبر) ومزاد الخيل العربية الأصيلة (13 ديسمبر)، ويُعلَن أي تحديث أولاً على حسابي في X.</p>
     <a class="btn g" href="https://x.com/intent/follow?screen_name=xfahadzx">تابع ‎@xfahadzx</a>
     <button class="btn o" id="copy" type="button">صورة ملخص اليوم</button><span class="toast" id="toast" role="status"></span></div>
   <div class="note" id="status"><b>حالة البيانات:</b> بيانات الجياد من كتاب المزاد. نتائج البيع من تغريدات مزاد أبو عبيد ونادي سباقات الخيل في X أولاً، ثم من مراجعة البث المباشر (لوحة SOLD / NOT SOLD) — تم التحقق حتى الآن من <b id="nConf">—</b> جواداً. الإجمالي في المربع الأخضر هو ما أعلنه مزاد أبو عبيد رسمياً لكل يوم، وقد يزيد عن مجموع الصفقات المفصّلة لأن بعض الصفقات لم تُنشر تفاصيلها بعد. الجياد «بانتظار التحقق» لم نؤكد نتيجتها بعد. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
@@ -169,7 +176,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <div class="tools" role="group" aria-label="تصفية">
     <div class="seg" id="days"></div>
     <select id="fs" aria-label="الحالة"><option value="">كل الحالات</option><option>تم البيع</option><option>لم يتم البيع</option><option>بانتظار التحقق</option><option>مسحوب</option></select>
-    <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option></select>
+    <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option><option>خيل عربية أصيلة</option></select>
     <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
     <input id="q" type="search" placeholder="ابحث برقم، فحل، أم، بائع أو مشتري">
     <span class="count" id="count"></span>
@@ -206,7 +213,7 @@ const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');
 const cls=st=>st==='تم البيع'?'ok':st==='لم يتم البيع'?'no':st==='مسحوب'?'wd':'wait';
 let D=[],day=0;
 
-function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>x[0]<=MAXD).map(x=>`<button data-d="${x[0]}">${x[1]}</button>`).join('');}
+function buildDays(){$('days').innerHTML='<button data-d="0">كل الأيام</button>'+DAYS.filter(x=>ACT().includes(x[0])).map(x=>`<button data-d="${x[0]}"${x[0]===6?' class="ar"':''}>${x[0]===6?'الخيل العربية':x[1]}</button>`).join('');}
 function aggBy(rows,k){const m={};rows.filter(r=>r.st==='تم البيع'&&r.p).forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c)}
 async function rankCard(k){
   try{await Promise.all(['700 64px "IBM Plex Sans Arabic"','400 30px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)))}catch(e){}
@@ -246,7 +253,7 @@ function ranks(rows){
   const html=L=>L.length?L.map(([n,v],i)=>`<div class="rr"><span class="i">${i+1}</span><span>${esc(n)}<small>${v.c} ${v.c===1?'جواد':v.c===2?'جوادان':'جياد'} · الأرقام: ${v.l.join('، ')}</small></span><span class="v">${fmt(v.t)} ريال</span></div>`).join(''):'<p class="empty" style="color:var(--mute)">لا توجد صفقات مؤكدة بعد.</p>';
   $('rkB').innerHTML=html(agg('b'));$('rkS').innerHTML=html(agg('sel'));
 }
-function headTot(rows){const ks=day?[day]:DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]);let t=0,allOff=true;ks.forEach(k=>{if(OFF[k])t+=OFF[k];else{allOff=false;t+=rows.filter(r=>r.d===k&&r.st==='تم البيع'&&r.p).reduce((a,r)=>a+r.p,0)}});return {t,allOff};}
+function headTot(rows){const ks=day?[day]:ACT();let t=0,allOff=true;ks.forEach(k=>{if(OFF[k])t+=OFF[k];else{allOff=false;t+=rows.filter(r=>r.d===k&&r.st==='تم البيع'&&r.p).reduce((a,r)=>a+r.p,0)}});return {t,allOff};}
 function board(rows){
   ranks(rows);
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
@@ -259,24 +266,30 @@ function board(rows){
   $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
   {$('offl').hidden=false;$('offl').innerHTML='';$('offl').append('منها مؤكد بالتفاصيل: ');const b=document.createElement('b');b.textContent=fmt(tot)+' ريال في '+sold.length+' صفقة';$('offl').append(b);}
   $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
-  const top=[...sold].sort((a,b)=>b.p-a.p).slice(0,6),mx=top[0]?.p||1;
-  $('bars').innerHTML=top.length?top.map(r=>`<div class="bar"><span class="n">${r.n}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b)}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`).join(''):'<p class="empty">لا توجد صفقات مؤكدة لهذا اليوم بعد.</p>';
+  const bh=r=>`<div class="bar"><span class="n">${r.n}${r.br==='ar'?'<small>عربي</small>':''}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b||'—')}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`;
+  const T1=[...sold].filter(r=>r.br!=='ar').sort((a,b)=>b.p-a.p).slice(0,5),T2=[...sold].filter(r=>r.br==='ar').sort((a,b)=>b.p-a.p).slice(0,5);
+  const mx=Math.max(1,...T1.map(r=>r.p),...T2.map(r=>r.p));
+  const showTB=day!==6,showAR=HASAR&&(!day||day===6);
+  $('topH1').hidden=$('bars').hidden=!showTB;$('topH2').hidden=$('bars2').hidden=!showAR;
+  $('bars').innerHTML=T1.length?T1.map(bh).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
+  $('bars2').innerHTML=T2.length?T2.map(bh).join(''):'<p class="empty">لا توجد صفقات مؤكدة بعد.</p>';
 }
 const URL0='https://xfahadzx.github.io/mazad2026/';
-const DAYS=[[1,'29 نوفمبر','اليوم الأول'],[2,'30 نوفمبر','اليوم الثاني'],[3,'1 ديسمبر','اليوم الثالث'],[4,'2 ديسمبر','اليوم الرابع'],[5,'6 ديسمبر','اليوم الخامس']];
+const DAYS=[[1,'29 نوفمبر','اليوم الأول'],[2,'30 نوفمبر','اليوم الثاني'],[3,'1 ديسمبر','اليوم الثالث'],[4,'2 ديسمبر','اليوم الرابع'],[5,'6 ديسمبر','اليوم الخامس'],[6,'13 ديسمبر','يوم الخيل العربية']];
+let HASAR=false;const ACT=()=>DAYS.filter(x=>x[0]<=MAXD||(x[0]===6&&HASAR)).map(x=>x[0]);
 let MAXD=2,OFF={};
-function offTxt(){const ks=day?[day]:DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]);const have=ks.filter(k=>OFF[k]);if(!have.length)return null;const sum=have.reduce((a,k)=>a+OFF[k],0);const lab=day?dayTxt(day):(have.length===ks.length?'كل الأيام':have.map(k=>dayTxt(k)).join(' و'));return {sum,lab};}
+function offTxt(){const ks=day?[day]:ACT();const have=ks.filter(k=>OFF[k]);if(!have.length)return null;const sum=have.reduce((a,k)=>a+OFF[k],0);const lab=day?dayTxt(day):(have.length===ks.length?'كل الأيام':have.map(k=>dayTxt(k)).join(' و'));return {sum,lab};}
 const dayTxt=d=>DAYS[d-1][2];const dayDate=d=>DAYS[d-1][1];
-const allTxt=()=>MAXD===1?'اليوم الأول · 29 نوفمبر 2026':['','','اليومان الأول والثاني','الأيام الثلاثة الأولى','الأيام الأربعة الأولى','أيام المزاد الخمسة'][MAXD]+' · 29 نوفمبر – '+dayDate(MAXD)+' 2026';
+const allTxt=()=>HASAR?'مزادا الخيل الهجينة والعربية · 29 نوفمبر – 13 ديسمبر 2026':MAXD===1?'اليوم الأول · 29 نوفمبر 2026':['','','اليومان الأول والثاني','الأيام الثلاثة الأولى','الأيام الأربعة الأولى','أيام المزاد الخمسة'][MAXD]+' · 29 نوفمبر – '+dayDate(MAXD)+' 2026';
 function shareUrl(r){
   const who=r.sx+' رقم '+r.n+' '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,'');
-  const t=r.st==='تم البيع'&&r.p?`${who} بيع بـ${fmt(r.p)} ريال في مزاد نادي سباقات الخيل 2026`:`${who} في مزاد نادي سباقات الخيل 2026`;
+  const t=r.st==='تم البيع'&&r.p?`${who} بيع بـ${fmt(r.p)} ريال في مزاد نادي سباقات الخيل 2026${r.br==='ar'?' للخيل العربية':''}`:`${who} في مزاد نادي سباقات الخيل 2026${r.br==='ar'?' للخيل العربية':''}`;
   return 'https://x.com/intent/post?text='+encodeURIComponent(t+'\nالنتائج الكاملة: '+URL0+'\nعبر @xfahadzx');
 }
 function lot(r){
   const parts=r.sm.split('\n').map(l=>{const i=l.indexOf(':');return `<p><b>${esc(l.slice(0,i))}:</b>${esc(l.slice(i+1))}</p>`}).join('');
-  return `<details class="lot" id="lot-${r.n}"><summary>
-  <span class="num">${r.n}</span>
+  return `<details class="lot" id="lot-${r.k}"><summary>
+  <span class="num">${r.n}${r.br==='ar'?'<small>عربي</small>':''}</span>
   <span class="who"><span>${esc(r.sx)}${r.nm!=='غير مسمّى'?' · '+esc(r.nm):''}</span><small>${esc(r.s)} × ${esc(r.m)}</small></span>
   <span class="cell">${esc(r.o)}<small>${esc(r.c)}</small></span>
   <span class="cell">${esc(r.sel)}<small>البائع</small></span>
@@ -289,13 +302,13 @@ function lot(r){
   <dt>البائع</dt><dd>${esc(r.sel)}</dd>
   <dt>المشتري</dt><dd>${esc(r.b||'—')}</dd>
   <dt>المصدر</dt><dd>${esc(r.src||'لم تُجمع بعد')}</dd>
-  </dl><div class="sum">${parts}<a class="share" href="${shareUrl(r)}">شارك هذا الجواد على X</a>${r.st==='بانتظار التحقق'?`<button class="ask" type="button" data-ask="${r.n}">عندك تأكيد لهذا الجواد؟</button>`:''}</div></div></details>`;
+  </dl><div class="sum">${parts}${r.hb?`<p class="hb"><b>سعر آخر مزايدة:</b> ${fmt(r.hb)} ريال</p>`:''}<a class="share" href="${shareUrl(r)}">شارك هذا الجواد على X</a>${r.st==='بانتظار التحقق'?`<button class="ask" type="button" data-ask="${r.n}">عندك تأكيد لهذا الجواد؟</button>`:''}</div></div></details>`;
 }
 function daySum(){
-  const ks=DAYS.filter(x=>x[0]<=MAXD).map(x=>x[0]).reverse();
+  const ks=ACT().reverse();
   $('dgrid').innerHTML=ks.map((k,i)=>{const R=D.filter(r=>r.d===k),S=R.filter(r=>r.st==='تم البيع'&&r.p),c=st=>R.filter(r=>r.st===st).length;
     const t=OFF[k]||S.reduce((a,r)=>a+r.p,0),top=[...S].sort((a,b)=>b.p-a.p)[0],w=c('بانتظار التحقق');
-    return `<div class="dcard${i===0?' new':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
+    return `<div class="dcard${i===0?' new':''}${k===6?' arc':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
     <div class="dh"><b>${dayTxt(k)}</b><span>${dayDate(k)}</span></div>
     <div><div class="dv">${fmt(t)}</div><div class="dl">ريال · ${OFF[k]?'معلن رسمياً':'مجموع المؤكد'}</div></div>
     <div class="chips"><span class="ok">${c('تم البيع')} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('مسحوب')?`<span class="wd">${c('مسحوب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
@@ -349,7 +362,7 @@ async function card(){
     c.fillStyle='rgba(255,255,255,.08)';c.fillRect(70,y+28,W-140,2);
     c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(String(r.n),W-70,y);
     c.fillStyle='#f3ecda';c.font='700 30px '+P;c.fillText(r.sx+' · '+(r.sx.startsWith('مهرة')?'ابنة ':'ابن ')+r.s.replace(/\s*\(.*$/,''),W-170,y-8);
-    c.fillStyle='#c9d6cc';c.font='400 23px '+P;c.fillText('المشتري: '+r.b,W-170,y+20);
+    c.fillStyle='#c9d6cc';c.font='400 23px '+P;c.fillText((r.br==='ar'?'خيل عربية · ':'')+'المشتري: '+(r.b||'—'),W-170,y+20);
     c.textAlign='left';c.direction='ltr';c.fillStyle='#c9a04a';c.font='700 34px '+P;c.fillText(fmt(r.p),70,y);c.direction='rtl';c.textAlign='right';
   });
   if(!top.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,600+dy)}
@@ -393,7 +406,7 @@ $('tf').addEventListener('submit',e=>e.preventDefault());
 ['t_dm'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='أكمل الحقول الإلزامية: رقم جواد صحيح (1–'+D.length+')، الاسم، رقم الجوال، ووصف الإثبات';$('t_n').focus()}else $('t_msg').textContent='بعد فتح الرسالة في X أرفق صورة الإثبات ثم أرسلها. شكراً لك!'}));
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
-Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json())]).then(([cat,res])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=(res._meta&&res._meta.official_totals)||{};if(day>MAXD)day=0;buildDays();$('sub').textContent='مواليد 2025 · ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). يغطي التقرير حتى '+dayTxt(MAXD)+' ('+dayDate(MAXD)+'، الأرقام 1–'+cat.filter(r=>r.d<=MAXD).length+')، ويُحدَّث يومياً حتى 6 ديسمبر.';D=cat.filter(r=>r.d<=MAXD).map(r=>{const x=res[r.n];return x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r)});$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json()),fetch('catalog_ar.json').then(r=>r.json()).catch(()=>[]),fetch('results_ar.json?v='+Date.now()).then(r=>r.json()).catch(()=>({}))]).then(([cat,res,catA,resA])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=Object.assign({},(res._meta&&res._meta.official_totals)||{});HASAR=catA.length>0;if(resA._meta&&resA._meta.official_total)OFF['6']=resA._meta.official_total;if(day&&!ACT().includes(day))day=0;buildDays();$('sub').textContent='ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). الخيل الهجينة: مواليد 2025، خمسة أيام (29 نوفمبر – 6 ديسمبر، الأرقام 1–420). الخيل العربية الأصيلة: مواليد 2024–2025، يوم 13 ديسمبر (الأرقام 1–'+catA.length+').';const mk=(r,x,br)=>Object.assign({br,k:(br==='ar'?'a':'')+r.n},x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r));D=cat.filter(r=>r.d<=MAXD).map(r=>mk(r,res[r.n],'tb')).concat(catA.map(r=>mk(r,resA[r.n],'ar')));$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
 </script>
 </body>

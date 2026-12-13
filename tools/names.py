@@ -36,8 +36,13 @@ def norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 def main(dry=False):
-    r = json.load(open(P))
-    L = [k for k in r if k.isdigit()]
+    files = [P, os.path.join(ROOT, 'results_ar.json')]
+    data = [json.load(open(f)) for f in files if os.path.exists(f)]
+    r = {}
+    for i, d in enumerate(data):
+        for k, v in d.items():
+            if k.isdigit(): r[f'{i}:{k}'] = v
+    L = list(r)
     al = {norm(a): b for a, b in ALIASES.items()}
     changed = 0
     for f in ('b', 'sel'):
@@ -74,7 +79,8 @@ def main(dry=False):
                 while tgt in to: tgt = to[tgt]
                 r[k][f] = canon[tgt]; changed += 1
     if not dry:
-        json.dump(r, open(P, 'w'), ensure_ascii=False, indent=1)
+        for f, d in zip(files, data):
+            json.dump(d, open(f, 'w'), ensure_ascii=False, indent=1)
     print('changed', changed)
 
 if __name__ == '__main__':
