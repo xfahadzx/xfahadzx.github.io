@@ -42,7 +42,7 @@ h1,h2{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:ba
 .bar .n small{display:block;font-size:11px;color:#e8c98a;font-weight:500}
 .lot .num small{display:block;font-size:11px;color:#8a5a1f}
 .sum .hb{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
-.dcard.arc .dh b{color:#8a5a1f}
+.dcard.arc .dh b{color:#8a5a1f}.dcard .dh b small{font-size:.78em;font-weight:500;color:var(--mute);margin-inline-start:4px}
 .board p.sub{color:#c9d6cc;margin:.4em 0 0;max-width:70ch}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,32px);margin-top:28px;align-items:start}
 .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(18px,3vw,40px);align-items:start}.tl{background:#164531;border:1px solid #24573f;border-radius:14px;padding:20px 22px}.tl .bar:last-child{border-bottom:0}.tl[hidden]{display:none}
@@ -309,7 +309,7 @@ function daySum(){
   $('dgrid').innerHTML=ks.map((k,i)=>{const R=D.filter(r=>r.d===k),S=R.filter(r=>r.st==='تم البيع'&&r.p),c=st=>R.filter(r=>r.st===st).length;
     const t=OFF[k]||S.reduce((a,r)=>a+r.p,0),top=[...S].sort((a,b)=>b.p-a.p)[0],w=c('بانتظار التحقق');
     return `<div class="dcard${i===0?' new':''}${k===6?' arc':''}" tabindex="0" role="button" data-dd="${k}" aria-label="عرض جياد ${dayTxt(k)}">
-    <div class="dh"><b>${dayTxt(k)}</b><span>${dayDate(k)}</span></div>
+    <div class="dh"><b>${dayTxt(k)}${k!==6?' <small>(Thoroughbred)</small>':''}</b><span>${dayDate(k)}</span></div>
     <div><div class="dv">${fmt(t)}</div><div class="dl">ريال · ${OFF[k]?'معلن رسمياً':'مجموع المؤكد'}</div></div>
     <div class="chips"><span class="ok">${c('تم البيع')} مباع</span>${c('لم يتم البيع')?`<span class="no">${c('لم يتم البيع')} لم يُبع</span>`:''}${c('مسحوب')?`<span class="wd">${c('مسحوب')} مسحوب</span>`:''}${w?`<span class="wt">${w} بانتظار التحقق</span>`:''}</div>
     ${top?`<div class="dt">أعلى صفقة: #${top.n} · ${fmt(top.p)} ريال<small>${esc(top.b)}</small></div>`:''}
