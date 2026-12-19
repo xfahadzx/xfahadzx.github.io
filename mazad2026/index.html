@@ -144,7 +144,17 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
 
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.lot summary{grid-template-columns:3em minmax(0,1fr) auto}.lot summary .cell{display:none}.body{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){.bar .track i{transition:width .6s ease}}
-</style>
+.foot .priv{display:block;flex-basis:100%;text-align:center;font-size:11px;color:var(--mute);margin-top:6px}</style>
+<script>
+/* قياس الزيارات: Google Analytics 4 + Microsoft Clarity — يعمل فقط إذا عُبّئ المعرّفان */
+window.AN={GA:'G-BWBSNFB2SE',CL:''};
+(function(){var A=window.AN;
+if(A.GA){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id='+A.GA;document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',A.GA);}
+if(A.CL){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",A.CL);}
+window.T=function(n,p){p=p||{};try{if(window.gtag)gtag('event',n,p)}catch(e){}try{if(window.clarity){clarity('event',n);for(var k in p)clarity('set',k,String(p[k]))}}catch(e){}};
+})();
+</script>
 </head>
 <body>
 <section class="board"><div class="wrap">
@@ -185,7 +195,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
     <div class="list" id="list"></div>
   <div class="after"><section class="ranks" id="ranks"><div class="rk"><div class="rkh"><h2>أكثر المشترين</h2><button class="btn o" type="button" data-rimg="b">شارك القائمة</button></div><div id="rkB"></div></div><div class="rk"><div class="rkh"><h2>أكثر البائعين</h2><button class="btn o" type="button" data-rimg="sel">شارك القائمة</button></div><div id="rkS"></div></div></section>
   <section class="tip" id="tip"><div class="tiph"><h2>عندك تأكيد لصفقة؟</h2><p>بعض الصفقات لا يُعلَن عنها. إذا عندك معلومة مؤكدة عن جواد «بانتظار التحقق» أرسلها برسالة خاصة مع إثبات، وتُضاف للتقرير بعد التحقق منها.</p></div>
-  <form id="tf" class="tform" novalidate>
+  <form id="tf" class="tform" novalidate data-clarity-mask="true">
     <label>رقم الجواد<input id="t_n" inputmode="numeric" required placeholder="مثال: 47"></label>
     <label>الحالة<select id="t_s"><option>تم البيع</option><option>لم يتم البيع</option><option>مسحوب</option></select></label>
     <label>المبلغ (ريال)<input id="t_p" inputmode="numeric" placeholder="مثال: 85000"></label>
@@ -204,7 +214,7 @@ dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px
   <div class="mact"><button class="btn g" id="mshare" type="button" hidden>شارك الصورة</button><a class="btn o" id="mdl" download="mazad-2026.png" href="#">تحميل الصورة</a><button class="btn o" id="mcopy" type="button">نسخ الصورة</button><span class="toast" id="mtoast" role="status"></span></div>
   <p class="mhint">في الجوال: «شارك الصورة» يفتح X وواتساب وغيرها مباشرة. ويمكنك أيضاً الضغط مطولاً على الصورة لحفظها.</p>
 </div></div>
-<footer class="foot"><img src="avatar.jpg" alt=""><span>فهد الحريري · <a href="https://x.com/XfahadzX">‎@xfahadzx</a></span></footer>
+<footer class="foot"><img src="avatar.jpg" alt=""><span>فهد الحريري · <a href="https://x.com/XfahadzX">‎@xfahadzx</a></span><small class="priv">يستخدم الموقع أدوات قياس لفهم الزيارات وتحسين التقرير، ولا تُسجَّل بيانات نموذج التأكيد.</small></footer>
 
 <script>
 {
@@ -408,6 +418,30 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
 Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json()),fetch('catalog_ar.json').then(r=>r.json()).catch(()=>[]),fetch('results_ar.json?v='+Date.now()).then(r=>r.json()).catch(()=>({}))]).then(([cat,res,catA,resA])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=Object.assign({},(res._meta&&res._meta.official_totals)||{});HASAR=catA.length>0;if(resA._meta&&resA._meta.official_total)OFF['6']=resA._meta.official_total;if(day&&!ACT().includes(day))day=0;buildDays();$('sub').textContent='ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). الخيل الهجينة: مواليد 2025، خمسة أيام (29 نوفمبر – 6 ديسمبر، الأرقام 1–420). الخيل العربية الأصيلة: مواليد 2024–2025، يوم 13 ديسمبر (الأرقام 1–'+catA.length+').';const mk=(r,x,br)=>Object.assign({br,k:(br==='ar'?'a':'')+r.n},x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r));D=cat.filter(r=>r.d<=MAXD).map(r=>mk(r,res[r.n],'tb')).concat(catA.map(r=>mk(r,resA[r.n],'ar')));$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
+</script>
+<script>
+(function(){const T=window.T||function(){},q=document.getElementById('q');let st;
+const dl=k=>k?(k==6?'arabian':'day'+k):'all';
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('#days button'))T('day_select',{day:dl(+b.dataset.d),from:'day_bar'});
+ else if(b=t.closest('[data-dimg]'))T('summary_image',{type:'day',day:dl(+b.dataset.dimg)});
+ else if(b=t.closest('[data-dd]'))T('day_select',{day:dl(+b.dataset.dd),from:'day_card'});
+ else if(t.closest('#copy'))T('summary_image',{type:'main'});
+ else if(b=t.closest('[data-rimg]'))T('summary_image',{type:'ranks',list:b.dataset.rimg});
+ else if(t.closest('#mshare'))T('image_share');
+ else if(t.closest('#mdl'))T('image_download');
+ else if(t.closest('#mcopy'))T('image_copy');
+ else if(b=t.closest('a.share'))T('lot_share');
+ else if(t.closest('[data-ask]'))T('confirm_start',{from:'lot'});
+ else if(t.closest('#t_dm'))T('confirm_send_click');
+ else if(b=t.closest('a[href*="x.com/XfahadzX"],a[href*="x.com/xfahadzx"]'))T('x_profile_click');
+ else if(b=t.closest('details>summary'))T('details_toggle');
+},true);
+['fs','fo','sort'].forEach(id=>{const el=document.getElementById(id);el&&el.addEventListener('change',()=>T('filter_change',{filter:id==='fs'?'status':id==='fo'?'origin':'sort',value:el.value||'all'}))});
+q&&q.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{const v=q.value.trim();if(v.length>=2)T('search',{search_term:v.slice(0,60)})},1500)});
+const tf=document.getElementById('tf');let tfs=0;tf&&tf.addEventListener('focusin',()=>{if(!tfs){tfs=1;T('confirm_start',{from:'form'})}});
+let sc={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100);[25,50,75,100].forEach(m=>{if(p>=m&&!sc[m]){sc[m]=1;T('scroll_depth',{percent:m})}})},{passive:true});
+})();
 </script>
 </body>
 </html>
