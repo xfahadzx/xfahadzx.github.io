@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="نتائج مزاد نادي سباقات الخيل 2026: الصفقات، الأسعار، المشترين والبائعين، ونسب الجياد. جمع النتائج وتصديرها بواسطة فهد الحريري @xfahadzx">
+<meta name="description" content="نتائج مزاد نادي سباقات الخيل 2026: الصفقات والأسعار والمشترون والبائعون ونسب الجياد. جمع النتائج وتصديرها بواسطة فهد الحريري @xfahadzx">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://xfahadzx.github.io/mazad2026/">
 <meta property="og:title" content="نتائج مزاد نادي سباقات الخيل 2026">
@@ -64,6 +64,8 @@ h1,h2{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.1;text-wrap:ba
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
 .seg button{all:unset;cursor:pointer;padding:10px 14px;min-height:24px;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--green);color:#f3ecda}
+@media (max-width:640px){#days{display:grid;grid-template-columns:repeat(4,1fr);border:0;gap:6px;background:none;overflow:visible}#days button{text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 4px;font-size:14px;line-height:1.3}#days button[aria-pressed=true]{background:var(--green);border-color:var(--green)}#days button.ar{grid-column:span 2;border-color:#c9a46a}#days button.ar[aria-pressed=true]{background:#8a5a1f;border-color:#8a5a1f}}
+.more{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 4px}.more small{color:var(--mute);font-size:13px}.jump{font-size:14px;color:var(--green2);text-decoration:none;white-space:nowrap}.jump:hover{text-decoration:underline}
 .seg button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 select,input{font:16px "IBM Plex Sans Arabic",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px}
 input{flex:1 1 220px}
@@ -182,7 +184,7 @@ window.T=function(n,p){p=p||{};try{if(window.gtag)gtag('event',n,p)}catch(e){}tr
   <div class="follow" id="follow"><p>يغطي التقرير مزاد الخيل الهجينة (29 نوفمبر – 6 ديسمبر) ومزاد الخيل العربية الأصيلة (13 ديسمبر)، ويُعلَن أي تحديث أولاً على حسابي في X.</p>
     <a class="btn g" href="https://x.com/intent/follow?screen_name=xfahadzx">تابع ‎@xfahadzx</a>
     <button class="btn o" id="copy" type="button">صورة ملخص اليوم</button><span class="toast" id="toast" role="status"></span></div>
-  <div class="note" id="status"><b>حالة البيانات:</b> بيانات الجياد من كتاب المزاد. نتائج البيع من تغريدات مزاد أبو عبيد ونادي سباقات الخيل في X أولاً، ثم من مراجعة البث المباشر (لوحة SOLD / NOT SOLD) — تم التحقق حتى الآن من <b id="nConf">—</b> جواداً. الإجمالي في المربع الأخضر هو ما أعلنه مزاد أبو عبيد رسمياً لكل يوم، وقد يزيد عن مجموع الصفقات المفصّلة لأن بعض الصفقات لم تُنشر تفاصيلها بعد. الجياد «بانتظار التحقق» لم نؤكد نتيجتها بعد. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
+  <div class="note" id="status"><b>حالة البيانات:</b> بيانات الجياد من كتاب المزاد. نتائج البيع من تغريدات مزاد أبو عبيد ونادي سباقات الخيل في X أولاً، ثم من مراجعة البث المباشر (لوحة SOLD / NOT SOLD) — تم التحقق حتى الآن من <b id="nConf">—</b> <span id="nConfW">جواداً</span>. الإجمالي في المربع الأخضر هو ما أعلنه مزاد أبو عبيد رسمياً لكل يوم، وقد يزيد على مجموع الصفقات المفصّلة لأن بعض الصفقات لم تُنشر تفاصيلها بعد. الجياد «بانتظار التحقق» لم نؤكد نتيجتها بعد. «توليد خارجي» مستنتج من أن الأب فحل مقيم خارج المملكة، و«يحتاج تأكيد» حيث لم يُذكر للأب إنتاج سعودي في الكتاب.</div>
   <h2 class="lh" id="lots">الجياد المعروضة</h2>
   <div class="tools" role="group" aria-label="تصفية">
     <div class="seg" id="days"></div>
@@ -190,7 +192,7 @@ window.T=function(n,p){p=p||{};try{if(window.gtag)gtag('event',n,p)}catch(e){}tr
     <select id="fo" aria-label="المنشأ"><option value="">كل أنواع المنشأ</option><option>إنتاج محلي</option><option>إنتاج محلي (يحتاج تأكيد)</option><option>توليد خارجي</option><option>مستورد</option><option>خيل عربية أصيلة</option></select>
     <select id="sort" aria-label="الترتيب"><option value="n">حسب رقم الجواد</option><option value="p">حسب السعر</option></select>
     <input id="q" type="search" placeholder="ابحث برقم، فحل، أم، بائع أو مشتري">
-    <span class="count" id="count"></span>
+    <span class="count" id="count"></span><a class="jump" href="#ranks">أكثر المشترين والبائعين ↓</a>
   </div>
     <div class="list" id="list"></div>
   <div class="after"><section class="ranks" id="ranks"><div class="rk"><div class="rkh"><h2>أكثر المشترين</h2><button class="btn o" type="button" data-rimg="b">شارك القائمة</button></div><div id="rkB"></div></div><div class="rk"><div class="rkh"><h2>أكثر البائعين</h2><button class="btn o" type="button" data-rimg="sel">شارك القائمة</button></div><div id="rkS"></div></div></section>
@@ -245,7 +247,7 @@ async function rankCard(k){
     c.fillStyle='rgba(255,255,255,.08)';c.fillRect(70,y+30,W-140,2);
     c.fillStyle='#c9a04a';c.font='700 36px '+P;c.fillText(String(i+1),W-70,y);
     c.fillStyle='#f3ecda';c.font='700 30px '+P;c.fillText(n,W-130,y-6,640);
-    c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText(v.c+' '+(v.c===1?'جواد':v.c===2?'جوادان':'جياد'),W-130,y+22);
+    c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText(NUM(v.c,'h'),W-130,y+22);
     c.textAlign='left';c.direction='ltr';c.fillStyle='#c9a04a';c.font='700 32px '+P;c.fillText(fmt(v.t),70,y);c.fillStyle='#c9d6cc';c.font='400 20px '+P;c.fillText('ريال',70,y+24);c.direction='rtl';c.textAlign='right';});
   if(!L.length){c.fillStyle='#c9d6cc';c.font='400 28px '+P;c.fillText('لا توجد صفقات مؤكدة بعد.',W-70,440)}
   c.fillStyle='#c9d6cc';c.font='400 24px '+P;c.fillText('القائمة الكاملة ونتائج كل جواد في التقرير التفاعلي — الرابط في حساب ‎@xfahadzx‎',W-70,H-215,W-140);
@@ -261,7 +263,7 @@ async function rankCard(k){
 function ranks(rows){
   const sold=rows.filter(r=>r.st==='تم البيع'&&r.p);
   const agg=k=>{const m={};sold.forEach(r=>{const n=(r[k]||'').trim();if(!n)return;m[n]=m[n]||{c:0,t:0,l:[]};m[n].c++;m[n].t+=r.p;m[n].l.push(r.n)});return Object.entries(m).sort((a,b)=>b[1].t-a[1].t||b[1].c-a[1].c).slice(0,8)};
-  const html=L=>L.length?L.map(([n,v],i)=>`<div class="rr"><span class="i">${i+1}</span><span>${esc(n)}<small>${v.c} ${v.c===1?'جواد':v.c===2?'جوادان':'جياد'} · الأرقام: ${v.l.join('، ')}</small></span><span class="v">${fmt(v.t)} ريال</span></div>`).join(''):'<p class="empty" style="color:var(--mute)">لا توجد صفقات مؤكدة بعد.</p>';
+  const html=L=>L.length?L.map(([n,v],i)=>`<div class="rr"><span class="i">${i+1}</span><span>${esc(n)}<small>${NUM(v.c,'h')} · الأرقام: ${v.l.join('، ')}</small></span><span class="v">${fmt(v.t)} ريال</span></div>`).join(''):'<p class="empty" style="color:var(--mute)">لا توجد صفقات مؤكدة بعد.</p>';
   $('rkB').innerHTML=html(agg('b'));$('rkS').innerHTML=html(agg('sel'));
 }
 function headTot(rows){const ks=day?[day]:ACT();let t=0,allOff=true;ks.forEach(k=>{if(OFF[k])t+=OFF[k];else{allOff=false;t+=rows.filter(r=>r.d===k&&r.st==='تم البيع'&&r.p).reduce((a,r)=>a+r.p,0)}});return {t,allOff};}
@@ -275,7 +277,7 @@ function board(rows){
   $('kSold').textContent=sold.length;
   $('kAvg').textContent=sold.length?fmt(Math.round(tot/sold.length)):'—';
   $('kTop').textContent=sold.length?fmt(Math.max(...sold.map(r=>r.p))):'—';
-  {$('offl').hidden=false;$('offl').innerHTML='';$('offl').append('منها مؤكد بالتفاصيل: ');const b=document.createElement('b');b.textContent=fmt(tot)+' ريال في '+sold.length+' صفقة';$('offl').append(b);}
+  {$('offl').hidden=false;$('offl').innerHTML='';$('offl').append('منها مؤكد بالتفاصيل: ');const b=document.createElement('b');b.textContent=fmt(tot)+' ريال في '+NUM(sold.length,'s');$('offl').append(b);}
   $('kWait').textContent=rows.filter(r=>r.st==='بانتظار التحقق').length;
   const bh=(r,mx)=>`<div class="bar"><span class="n">${r.n}${r.br==='ar'?'<small>عربي</small>':''}</span><span class="t">${esc(r.sx)} · ${r.sx.startsWith('مهرة')?'ابنة':'ابن'} ${esc(r.s.replace(/\s*\(.*$/,''))}<small>المشتري: ${esc(r.b||'—')}</small></span><span class="pr">${fmt(r.p)}</span><span class="track"><i style="width:${(r.p/mx*100).toFixed(1)}%"></i></span></div>`;
   const T1=[...sold].filter(r=>r.br!=='ar').sort((a,b)=>b.p-a.p).slice(0,5),T2=[...sold].filter(r=>r.br==='ar').sort((a,b)=>b.p-a.p).slice(0,5);
@@ -325,14 +327,19 @@ function daySum(){
     ${top?`<div class="dt">أعلى صفقة: #${top.n} · ${fmt(top.p)} ريال<small>${esc(top.b)}</small></div>`:''}
     <button class="btn g" type="button" data-dimg="${k}">صورة ملخص اليوم</button></div>`}).join('');
 }
-function render(){
+/* عدّ عربي: 1 جواد واحد · 2 جوادان · 3–10 جياد · 11–99 جواداً · 100 جواد */
+const CW={h:['جواد واحد','جوادان','جياد','جواداً','جواد'],s:['صفقة واحدة','صفقتان','صفقات','صفقة','صفقة']};
+function NUM(n,k){const w=CW[k],m=n%100;if(n===1)return w[0];if(n===2)return w[1];if(m>=3&&m<=10)return n+' '+w[2];if(m>=11)return n+' '+w[3];return n+' '+w[4];}
+const STEP=30;let LIM=STEP,KEEP=0;
+function render(){if(!KEEP)LIM=STEP;KEEP=0;
   const q=$('q').value.trim(),fs=$('fs').value,fo=$('fo').value;
   const byDay=D.filter(r=>!day||r.d===day);
   board(byDay);
   let rows=byDay.filter(r=>(!fs||r.st===fs)&&(!fo||r.o===fo)&&(!q||[r.n,r.s,r.m,r.se,r.me,r.sel,r.b,r.nm].join(' ').toLowerCase().includes(q.toLowerCase())));
   if($('sort').value==='p')rows=[...rows].sort((a,b)=>(b.p||0)-(a.p||0)||a.n-b.n);
-  $('list').innerHTML=rows.map(lot).join('')||'<p class="note">لا نتائج مطابقة.</p>';
-  $('count').textContent=rows.length+' جواد';
+  const sh=rows.slice(0,LIM),rest=rows.length-sh.length;
+  $('list').innerHTML=(sh.map(lot).join('')||'<p class="note">لا نتائج مطابقة.</p>')+(rest>0?`<div class="more"><button class="btn o" type="button" id="moreBtn">عرض المزيد ↓</button><small>معروض ${sh.length} من ${rows.length} · <a class="jump" href="#ranks">انتقل إلى أكثر المشترين والبائعين</a></small></div>`:'');
+  $('count').textContent=NUM(rows.length,'h');
   document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
 }
 let dl=null;
@@ -365,7 +372,7 @@ async function card(){
   c.fillStyle='#f3ecda';c.font='700 30px '+P;
   const k=[[sold.length,'صفقة مؤكدة'],[sold.length?fmt(Math.round(tot/sold.length)):'—','متوسط المؤكدة'],[sold.length?fmt(sold.length&&Math.max(...sold.map(r=>r.p))):'—','أعلى سعر']];
   k.forEach((v,i)=>{const x=W-110-i*300;c.font='700 32px '+P;c.fillStyle='#f3ecda';c.fillText(String(v[0]),x,425);c.font='400 22px '+P;c.fillStyle='#c9d6cc';c.fillText(v[1],x,450)});
-  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+sold.length+' صفقة'+(day?' · '+rows.filter(r=>r.st==='لم يتم البيع').length+' لم يُبع · '+rows.filter(r=>r.st==='مسحوب').length+' مسحوب':''),W-70,500,W-140);
+  const dy=30;c.fillStyle='#c9d6cc';c.font='400 22px '+P;c.fillText('منها مؤكد بالتفاصيل: '+fmt(tot)+' ريال في '+NUM(sold.length,'s')+(day?' · '+rows.filter(r=>r.st==='لم يتم البيع').length+' لم يُبع · '+rows.filter(r=>r.st==='مسحوب').length+' مسحوب':''),W-70,500,W-140);
   // top list
   c.fillStyle='#f3ecda';c.font='700 34px '+K;c.fillText('أعلى الصفقات',W-70,530+dy);
   top.forEach((r,i)=>{const y=600+dy+i*88;
@@ -414,9 +421,10 @@ function tipLinks(){const t=tipText();
 $('tf').addEventListener('input',tipLinks);$('tf').addEventListener('change',tipLinks);
 $('tf').addEventListener('submit',e=>e.preventDefault());
 ['t_dm'].forEach(id=>$(id).addEventListener('click',e=>{if(!tipText()){e.preventDefault();$('t_msg').textContent='أكمل الحقول الإلزامية: رقم جواد صحيح (1–'+D.length+')، الاسم، رقم الجوال، ووصف الإثبات';$('t_n').focus()}else $('t_msg').textContent='بعد فتح الرسالة في X أرفق صورة الإثبات ثم أرسلها. شكراً لك!'}));
+$('list').addEventListener('click',e=>{if(e.target.closest('#moreBtn')){LIM+=STEP;KEEP=1;render();if(window.T)T('load_more',{shown:LIM})}});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;render()});
 ['q','fs','fo','sort'].forEach(id=>$(id).addEventListener('input',render));
-Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json()),fetch('catalog_ar.json').then(r=>r.json()).catch(()=>[]),fetch('results_ar.json?v='+Date.now()).then(r=>r.json()).catch(()=>({}))]).then(([cat,res,catA,resA])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=Object.assign({},(res._meta&&res._meta.official_totals)||{});HASAR=catA.length>0;if(resA._meta&&resA._meta.official_total)OFF['6']=resA._meta.official_total;if(day&&!ACT().includes(day))day=0;buildDays();$('sub').textContent='ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). الخيل الهجينة: مواليد 2025، خمسة أيام (29 نوفمبر – 6 ديسمبر، الأرقام 1–420). الخيل العربية الأصيلة: مواليد 2024–2025، يوم 13 ديسمبر (الأرقام 1–'+catA.length+').';const mk=(r,x,br)=>Object.assign({br,k:(br==='ar'?'a':'')+r.n},x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r));D=cat.filter(r=>r.d<=MAXD).map(r=>mk(r,res[r.n],'tb')).concat(catA.map(r=>mk(r,resA[r.n],'ar')));$('nConf').textContent=D.filter(r=>r.st!=='بانتظار التحقق').length;daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('results.json?v='+Date.now()).then(r=>r.json()),fetch('catalog_ar.json').then(r=>r.json()).catch(()=>[]),fetch('results_ar.json?v='+Date.now()).then(r=>r.json()).catch(()=>({}))]).then(([cat,res,catA,resA])=>{MAXD=(res._meta&&res._meta.days)||2;OFF=Object.assign({},(res._meta&&res._meta.official_totals)||{});HASAR=catA.length>0;if(resA._meta&&resA._meta.official_total)OFF['6']=resA._meta.official_total;if(day&&!ACT().includes(day))day=0;buildDays();$('sub').textContent='ميدان الملك عبدالعزيز بالرياض · بتنظيم مؤسسة راية الخيل (مزاد أبو عبيد). الخيل الهجينة: مواليد 2025، خمسة أيام (29 نوفمبر – 6 ديسمبر، الأرقام 1–420). الخيل العربية الأصيلة: مواليد 2024–2025، يوم 13 ديسمبر (الأرقام 1–'+catA.length+').';const mk=(r,x,br)=>Object.assign({br,k:(br==='ar'?'a':'')+r.n},x?Object.assign({},r,x):Object.assign({st:'بانتظار التحقق',p:null,b:'',src:''},r));D=cat.filter(r=>r.d<=MAXD).map(r=>mk(r,res[r.n],'tb')).concat(catA.map(r=>mk(r,resA[r.n],'ar')));{const nc=D.filter(r=>r.st!=='بانتظار التحقق').length;$('nConf').textContent=nc;$('nConfW').textContent=NUM(nc,'h').replace(/^\d+ /,'').replace(/^(جواد) واحد$/,'$1');}daySum();render()}).catch(()=>{$('list').innerHTML='<p class="note">تعذر تحميل البيانات.</p>'});
 }
 </script>
 <script>
